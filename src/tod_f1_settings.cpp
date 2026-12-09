@@ -146,8 +146,10 @@ ImGuiContext* g_imgui_ctx = nullptr;
 ImFont* g_font_body = nullptr;
 ImFont* g_font_title = nullptr;
 ImFont* g_font_small = nullptr;
+ImFont* g_font_reborn = nullptr;
 bool g_gl_ready = false;
 uint64_t g_last_ticks = 0;
+uint64_t g_attach_ticks = 0;
 float g_fps_smooth = 60.0f;
 float g_ms_smooth = 16.67f;
 
@@ -567,11 +569,20 @@ void load_modern_fonts() {
         cfg.OversampleH = 2;
         cfg.OversampleV = 2;
         g_font_title = io.Fonts->AddFontFromFileTTF(bold_path.c_str(), 21.0f, &cfg);
+        g_font_reborn = io.Fonts->AddFontFromFileTTF(bold_path.c_str(), 30.0f, &cfg);
     }
     if (!g_font_body) g_font_body = io.Fonts->AddFontDefault();
     if (!g_font_title) g_font_title = g_font_body;
     if (!g_font_small) g_font_small = g_font_body;
+    if (!g_font_reborn) g_font_reborn = g_font_title;
     io.FontDefault = g_font_body;
+}
+
+bool is_on_title_screen_now(uint64_t now_ticks, uint64_t freq) {
+    if (g_attach_ticks == 0 || freq == 0) return false;
+    const double uptime_s = static_cast<double>(now_ticks - g_attach_ticks) / static_cast<double>(freq);
+    if (uptime_s < 3.5) return false;
+    return tod_qol_is_title_screen() != 0;
 }
 
 /* Sleek modern pill toggle switch with label & optional subtitle. */
@@ -661,6 +672,7 @@ int tod_attach(void* /*ctx*/, void* sdl_window, void* gl_context, const PsxMenuH
     g_host = host;
     g_window = static_cast<SDL_Window*>(sdl_window);
     g_attached = true;
+    g_attach_ticks = SDL_GetPerformanceCounter();
     tod_voice_shutdown();
     g_pause_held = false;
     {
@@ -846,7 +858,8 @@ void tod_draw(void* /*ctx*/, int w, int h) {
     g_ms_smooth = g_ms_smooth * 0.90f + (dt * 1000.0f) * 0.10f;
     g_fps_smooth = (g_ms_smooth > 0.1f) ? (1000.0f / g_ms_smooth) : 60.0f;
 
-    if (!open_now && !show_hud) {
+    const bool on_title = is_on_title_screen_now(now, freq);
+    if (!open_now && !show_hud && !on_title) {
         if (g_child_attached && g_child && g_child->draw) {
             g_child->draw(g_child->ctx, w, h);
         }
@@ -899,6 +912,31 @@ void tod_draw(void* /*ctx*/, int w, int h) {
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
+
+    /* ==================== TITLE SCREEN "REBORN" SUBTITLE ==================== */
+    if (on_title && !open_now) {
+        ImDrawList* dl = ImGui::GetForegroundDrawList();
+        ImFont* font = g_font_reborn ? g_font_reborn : ImGui::GetFont();
+        const float font_sz = std::clamp(static_cast<float>(h) * 0.044f, 20.0f, 44.0f);
+        const char* label = "R  E  B  O  R  N";
+        const ImVec2 tsz = font->CalcTextSizeA(font_sz, FLT_MAX, 0.0f, label);
+        const float cx = static_cast<float>(w) * 0.5f;
+        const float ty = static_cast<float>(h) * 0.565f;
+        const ImVec2 pos(cx - tsz.x * 0.5f, ty);
+
+        /* Subtle decorative divider lines flanking REBORN */
+        const float line_y = ty + tsz.y * 0.52f;
+        const float line_len = std::max(44.0f, tsz.x * 0.28f);
+        dl->AddLine(ImVec2(pos.x - 16.0f - line_len, line_y), ImVec2(pos.x - 16.0f, line_y),
+                    IM_COL32(235, 198, 112, 200), 2.0f);
+        dl->AddLine(ImVec2(pos.x + tsz.x + 16.0f, line_y), ImVec2(pos.x + tsz.x + 16.0f + line_len, line_y),
+                    IM_COL32(235, 198, 112, 200), 2.0f);
+
+        /* Drop shadow + crisp gold-ivory title text */
+        dl->AddText(font, font_sz, ImVec2(pos.x + 2.0f, pos.y + 2.0f), IM_COL32(6, 10, 22, 235), label);
+        dl->AddText(font, font_sz, ImVec2(pos.x - 1.0f, pos.y - 1.0f), IM_COL32(18, 28, 56, 180), label);
+        dl->AddText(font, font_sz, pos, IM_COL32(252, 226, 152, 255), label);
+    }
 
     /* ==================== IN-GAME FPS / RESOLUTION HUD PILL ==================== */
     if (show_hud) {
@@ -969,7 +1007,7 @@ void tod_draw(void* /*ctx*/, int w, int h) {
             ImGui::TextColored(ImVec4(0.95f, 0.97f, 1.00f, 1.0f), "Tales of Destiny");
             if (g_font_title) ImGui::PopFont();
             if (g_font_small) ImGui::PushFont(g_font_small);
-            ImGui::TextColored(ImVec4(0.42f, 0.72f, 1.00f, 1.0f), "RECOMPILED  |  F1 MENU");
+            ImGui::TextColored(ImVec4(0.95f, 0.82f, 0.48f, 1.0f), "REBORN  |  v0.1.0");
             if (g_font_small) ImGui::PopFont();
             ImGui::Spacing();
             ImGui::Separator();
@@ -1442,6 +1480,7 @@ void tod_detach(void* /*ctx*/) {
         g_font_body = nullptr;
         g_font_title = nullptr;
         g_font_small = nullptr;
+        g_font_reborn = nullptr;
         g_gl_ready = false;
         g_last_ticks = 0;
     }

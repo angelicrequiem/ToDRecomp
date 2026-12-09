@@ -10,6 +10,7 @@
 param()
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Ver = (Get-Content (Join-Path $Root "VERSION") -Raw).Trim()
 $BuildDir = Join-Path $Root "build-release"
@@ -44,7 +45,8 @@ try {
     $ZipName = "TalesOfDestinyRecomp-v$Ver-win64.zip"
     $ZipPath = Join-Path $DistDir $ZipName
     if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }
-    Compress-Archive -Path (Join-Path $Stage "*") -DestinationPath $ZipPath -CompressionLevel Optimal
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::CreateFromDirectory($Stage, $ZipPath, [IO.Compression.CompressionLevel]::Optimal, $false)
 
     $Hash = (Get-FileHash -Path $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
     $ShaPath = "$ZipPath.sha256"

@@ -150,6 +150,11 @@ int tod_qol_heal_lead_now(void) {
     return 1;
 }
 
+int tod_qol_is_title_screen(void) {
+    if (!ram_ready()) return 0;
+    return read_u16(kAddrStahnMaxHp) == 0 ? 1 : 0;
+}
+
 void tod_qol_tick(void) {
     if (!ram_ready()) return;
 

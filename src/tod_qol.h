@@ -26,6 +26,7 @@ void tod_qol_apply_config(const TodQolConfig* cfg);
 void tod_qol_tick(void);
 void tod_qol_on_state_load(void);
 int  tod_qol_heal_lead_now(void);
+int  tod_qol_is_title_screen(void);
 
 #ifdef __cplusplus
 }

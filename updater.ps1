@@ -18,6 +18,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -146,7 +147,8 @@ try {
     }
 
     $stageDir = Join-Path $tmpDir "extracted"
-    Expand-Archive -Path $zipPath -DestinationPath $stageDir -Force
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $stageDir)
 
     # Preserve user data: never overwrite disc/, bios/, saves/, tod_settings.toml, or voice_packs/
     $preserve = @("disc", "bios", "saves", "tod_settings.toml", "tod_voice.log", ".env")
