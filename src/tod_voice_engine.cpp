@@ -84,6 +84,7 @@ size_t g_test_cursor = 0;
 
 std::string g_last_label;
 std::string g_last_played_hash;
+std::string g_last_speaker;
 uint64_t g_last_fntrace_seq = 0;
 std::vector<uint8_t> g_shadow_ram;
 uint32_t g_poll_frame_div = 0;
@@ -221,6 +222,41 @@ bool try_extract_guest_dialogue(const uint8_t* ram, uint32_t ram_mask, uint32_t 
         if (first.find('"') == std::string::npos && !rest.empty() && rest[0] == '"') {
             speaker_out = first;
             body_out = rest;
+        }
+    }
+    /* If pointer landed directly on '"' after "Speaker\n" (cursor already advanced
+     * past the speaker header between polls), recover the speaker from RAM right before off. */
+    if (speaker_out.empty() && b0 == '"' && ram[(off - 1u) & ram_mask] == 0x0A) {
+        uint32_t back = 1u;
+        while (back < 32u) {
+            const uint8_t pb = ram[(off - 1u - back) & ram_mask];
+            if (pb == 0x00 || pb == 0x0C || pb == 0x0A) break;
+            ++back;
+        }
+        if (back > 1u) {
+            const uint32_t hdr_start = (off - back) & ram_mask;
+            const uint32_t hdr_len = back - 1u;
+            std::string hdr;
+            bool ok = true;
+            for (uint32_t i = 0; i < hdr_len; ++i) {
+                const uint8_t c = ram[(hdr_start + i) & ram_mask];
+                if (c == 0x01 && i + 1 < hdr_len) {
+                    if (const char* name = party_token_name(ram[(hdr_start + i + 1u) & ram_mask])) {
+                        hdr += name;
+                        ++i;
+                        continue;
+                    }
+                }
+                if (c >= 0x20 && c <= 0x7E && c != '"') {
+                    hdr.push_back(static_cast<char>(c));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok && !hdr.empty() && hdr.size() <= 28) {
+                speaker_out = hdr;
+            }
         }
     }
     return !body_out.empty();
@@ -766,10 +802,11 @@ void tod_voice_poll_live(void) {
         const bool is_silent_punct = is_silent_punctuation_dialogue(body, norm);
         if (norm.size() < 2 && !is_silent_punct) return false;
 
+        const std::string eff_spk = !spk.empty() ? spk : g_last_speaker;
         const std::string h_text = fnv1a_64_hex(norm);
-        const std::string h_spk = spk.empty()
+        const std::string h_spk = eff_spk.empty()
             ? h_text
-            : fnv1a_64_hex(to_lower_copy(spk) + "|" + norm);
+            : fnv1a_64_hex(to_lower_copy(eff_spk) + "|" + norm);
 
         /* Handle unspoken dramatic punctuation lines ("...", "......", "?", "!?") first,
          * deduping by exact guest RAM vaddr (not h_text) so consecutive "..." boxes all advance! */
@@ -779,6 +816,7 @@ void tod_voice_poll_live(void) {
                 return false;
             }
             if (now_ms - g_last_play_time_ms < 80) return false;
+            if (!spk.empty()) g_last_speaker = spk;
             stop_stream_locked();
             g_last_silent_vaddr = vaddr;
             g_last_silent_time_ms = now_ms;
@@ -807,6 +845,11 @@ void tod_voice_poll_live(void) {
             found_idx = it2->second;
         }
         if (found_clip) {
+            if (!spk.empty()) {
+                g_last_speaker = spk;
+            } else if (!g_entries[found_idx].speaker.empty()) {
+                g_last_speaker = g_entries[found_idx].speaker;
+            }
             mark_played_locked(h_spk, h_text, now_ms);
             g_auto_advance_armed = false;
             g_silent_advance_retries = 0;
