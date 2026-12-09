@@ -41,6 +41,11 @@ try {
         New-Item -ItemType Directory -Path (Join-Path $Stage "mods") -Force | Out-Null
         Copy-Item $BundledMods -Destination (Join-Path $Stage "mods\bundled") -Recurse -Force
     }
+    $HdReps = Join-Path $BuildDir "mods\hd_textures\replacements"
+    if (Test-Path $HdReps) {
+        New-Item -ItemType Directory -Path (Join-Path $Stage "mods\hd_textures") -Force | Out-Null
+        Copy-Item $HdReps -Destination (Join-Path $Stage "mods\hd_textures\replacements") -Recurse -Force
+    }
 
     $ZipName = "TalesOfDestinyRecomp-v$Ver-win64.zip"
     $ZipPath = Join-Path $DistDir $ZipName

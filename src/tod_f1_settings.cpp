@@ -20,6 +20,7 @@
 #include "tod_qol.h"
 #include "tod_voice_engine.h"
 
+#include "gpu_hd_textures.h"
 #include "host_osd.h"
 #include "psx_menu_host.h"
 #include "imgui.h"
@@ -125,6 +126,8 @@ TodModSettings make_defaults() {
     s.auto_heal_lead = 0;
     s.show_fps_hud = 0;
     s.pause_in_menu = 1;
+    s.hd_textures_enabled = 1;
+    s.hd_texture_dump = 0;
     return s;
 }
 
@@ -146,10 +149,8 @@ ImGuiContext* g_imgui_ctx = nullptr;
 ImFont* g_font_body = nullptr;
 ImFont* g_font_title = nullptr;
 ImFont* g_font_small = nullptr;
-ImFont* g_font_reborn = nullptr;
 bool g_gl_ready = false;
 uint64_t g_last_ticks = 0;
-uint64_t g_attach_ticks = 0;
 float g_fps_smooth = 60.0f;
 float g_ms_smooth = 16.67f;
 
@@ -166,6 +167,8 @@ std::atomic<bool> g_pending_relaunch{false};
 std::atomic<bool> g_pending_gfx_refresh{false};
 std::atomic<bool> g_pending_heal_now{false};
 std::atomic<bool> g_pending_check_updates{false};
+std::atomic<bool> g_pending_hd_apply{false};
+std::atomic<bool> g_pending_hd_reload{false};
 
 std::string g_status_msg;
 double g_status_timer = 0.0;
@@ -232,6 +235,9 @@ void load_settings_file_locked() {
         } else if (section == "menu") {
             if (key == "pause_in_menu") g_cfg.pause_in_menu = parse_bool_val(val) ? 1 : 0;
             else if (key == "show_fps_hud") g_cfg.show_fps_hud = parse_bool_val(val) ? 1 : 0;
+        } else if (section == "hd_textures") {
+            if (key == "enabled") g_cfg.hd_textures_enabled = parse_bool_val(val) ? 1 : 0;
+            else if (key == "dump_enabled") g_cfg.hd_texture_dump = parse_bool_val(val) ? 1 : 0;
         }
     }
 }
@@ -265,7 +271,10 @@ void save_settings_file(const TodModSettings& s) {
     f << "auto_heal_lead = " << (s.auto_heal_lead ? "true" : "false") << "\n\n";
     f << "[menu]\n";
     f << "pause_in_menu = " << (s.pause_in_menu ? "true" : "false") << "\n";
-    f << "show_fps_hud = " << (s.show_fps_hud ? "true" : "false") << "\n";
+    f << "show_fps_hud = " << (s.show_fps_hud ? "true" : "false") << "\n\n";
+    f << "[hd_textures]\n";
+    f << "enabled = " << (s.hd_textures_enabled ? "true" : "false") << "\n";
+    f << "dump_enabled = " << (s.hd_texture_dump ? "true" : "false") << "\n";
 }
 
 int res_scale_to_idx(int scale) {
@@ -354,6 +363,30 @@ void refresh_host_graphics_main_thread() {
     g_gfx = next;
 }
 
+void apply_hd_textures_main_thread(const TodModSettings& s) {
+    namespace fs = std::filesystem;
+    const char* dump_env = std::getenv("TOD_DUMP_TEXTURES");
+    const bool want_dump = (s.hd_texture_dump != 0) || (dump_env && dump_env[0] == '1');
+    const bool want_rep = (s.hd_textures_enabled != 0);
+    const fs::path hd_root = fs::path("mods") / "hd_textures";
+    const fs::path rep_dir = hd_root / "replacements";
+    std::error_code ec;
+    if (want_rep || want_dump) {
+        fs::create_directories(rep_dir, ec);
+        if (want_dump) fs::create_directories(hd_root / "dumps", ec);
+        char hd_err[256] = "";
+        if (gpu_hd_textures_configure(hd_root.string().c_str(), want_rep ? 1 : 0, want_dump ? 1 : 0, hd_err, sizeof(hd_err))) {
+            std::fprintf(stdout, "tod_f1_settings: HD textures configured (rep=%d, dump=%d)\n",
+                         want_rep ? 1 : 0, want_dump ? 1 : 0);
+        } else if (hd_err[0]) {
+            std::fprintf(stderr, "tod_f1_settings: HD textures warning: %s\n", hd_err);
+        }
+    } else {
+        char hd_err[256] = "";
+        (void)gpu_hd_textures_configure("", 0, 0, hd_err, sizeof(hd_err));
+    }
+}
+
 void apply_runtime_settings_main_thread(const TodModSettings& s) {
     psx_mod_set_widescreen_hud_size(s.proportional_hud ? 1 : 0);
     psx_ws_set_native_wide(s.native_wide ? 1 : 0);
@@ -434,6 +467,22 @@ void flush_pending_main_thread() {
             host_osd_push("updater.ps1 not found.", 2000);
         }
 #endif
+    }
+    if (g_pending_hd_reload.exchange(false)) {
+        char err[256] = "";
+        if (gpu_hd_textures_reload(err, sizeof(err))) {
+            host_osd_push("Reloaded HD texture pack!", 1800);
+        } else {
+            TodModSettings snap;
+            { std::lock_guard<std::mutex> lk(g_mu); snap = g_cfg; }
+            apply_hd_textures_main_thread(snap);
+            host_osd_push("HD texture pack refreshed.", 1800);
+        }
+    }
+    if (g_pending_hd_apply.exchange(false)) {
+        TodModSettings snap;
+        { std::lock_guard<std::mutex> lk(g_mu); snap = g_cfg; }
+        apply_hd_textures_main_thread(snap);
     }
     if (g_pending_pause_sync.exchange(false)) {
         sync_pause_main_thread();
@@ -569,20 +618,11 @@ void load_modern_fonts() {
         cfg.OversampleH = 2;
         cfg.OversampleV = 2;
         g_font_title = io.Fonts->AddFontFromFileTTF(bold_path.c_str(), 21.0f, &cfg);
-        g_font_reborn = io.Fonts->AddFontFromFileTTF(bold_path.c_str(), 30.0f, &cfg);
     }
     if (!g_font_body) g_font_body = io.Fonts->AddFontDefault();
     if (!g_font_title) g_font_title = g_font_body;
     if (!g_font_small) g_font_small = g_font_body;
-    if (!g_font_reborn) g_font_reborn = g_font_title;
     io.FontDefault = g_font_body;
-}
-
-bool is_on_title_screen_now(uint64_t now_ticks, uint64_t freq) {
-    if (g_attach_ticks == 0 || freq == 0) return false;
-    const double uptime_s = static_cast<double>(now_ticks - g_attach_ticks) / static_cast<double>(freq);
-    if (uptime_s < 3.5) return false;
-    return tod_qol_is_title_screen() != 0;
 }
 
 /* Sleek modern pill toggle switch with label & optional subtitle. */
@@ -672,7 +712,6 @@ int tod_attach(void* /*ctx*/, void* sdl_window, void* gl_context, const PsxMenuH
     g_host = host;
     g_window = static_cast<SDL_Window*>(sdl_window);
     g_attached = true;
-    g_attach_ticks = SDL_GetPerformanceCounter();
     tod_voice_shutdown();
     g_pause_held = false;
     {
@@ -686,6 +725,12 @@ int tod_attach(void* /*ctx*/, void* sdl_window, void* gl_context, const PsxMenuH
     }
 
     refresh_host_graphics_main_thread();
+    {
+        TodModSettings snap;
+        { std::lock_guard<std::mutex> lk(g_mu); snap = g_cfg; }
+        apply_hd_textures_main_thread(snap);
+    }
+
     tod_voice_init();
     tod_voice_set_window(g_window);
     {
@@ -858,8 +903,7 @@ void tod_draw(void* /*ctx*/, int w, int h) {
     g_ms_smooth = g_ms_smooth * 0.90f + (dt * 1000.0f) * 0.10f;
     g_fps_smooth = (g_ms_smooth > 0.1f) ? (1000.0f / g_ms_smooth) : 60.0f;
 
-    const bool on_title = is_on_title_screen_now(now, freq);
-    if (!open_now && !show_hud && !on_title) {
+    if (!open_now && !show_hud) {
         if (g_child_attached && g_child && g_child->draw) {
             g_child->draw(g_child->ctx, w, h);
         }
@@ -912,31 +956,6 @@ void tod_draw(void* /*ctx*/, int w, int h) {
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
-
-    /* ==================== TITLE SCREEN "REBORN" SUBTITLE ==================== */
-    if (on_title && !open_now) {
-        ImDrawList* dl = ImGui::GetForegroundDrawList();
-        ImFont* font = g_font_reborn ? g_font_reborn : ImGui::GetFont();
-        const float font_sz = std::clamp(static_cast<float>(h) * 0.044f, 20.0f, 44.0f);
-        const char* label = "R  E  B  O  R  N";
-        const ImVec2 tsz = font->CalcTextSizeA(font_sz, FLT_MAX, 0.0f, label);
-        const float cx = static_cast<float>(w) * 0.5f;
-        const float ty = static_cast<float>(h) * 0.565f;
-        const ImVec2 pos(cx - tsz.x * 0.5f, ty);
-
-        /* Subtle decorative divider lines flanking REBORN */
-        const float line_y = ty + tsz.y * 0.52f;
-        const float line_len = std::max(44.0f, tsz.x * 0.28f);
-        dl->AddLine(ImVec2(pos.x - 16.0f - line_len, line_y), ImVec2(pos.x - 16.0f, line_y),
-                    IM_COL32(235, 198, 112, 200), 2.0f);
-        dl->AddLine(ImVec2(pos.x + tsz.x + 16.0f, line_y), ImVec2(pos.x + tsz.x + 16.0f + line_len, line_y),
-                    IM_COL32(235, 198, 112, 200), 2.0f);
-
-        /* Drop shadow + crisp gold-ivory title text */
-        dl->AddText(font, font_sz, ImVec2(pos.x + 2.0f, pos.y + 2.0f), IM_COL32(6, 10, 22, 235), label);
-        dl->AddText(font, font_sz, ImVec2(pos.x - 1.0f, pos.y - 1.0f), IM_COL32(18, 28, 56, 180), label);
-        dl->AddText(font, font_sz, pos, IM_COL32(252, 226, 152, 255), label);
-    }
 
     /* ==================== IN-GAME FPS / RESOLUTION HUD PILL ==================== */
     if (show_hud) {
@@ -1154,6 +1173,39 @@ void tod_draw(void* /*ctx*/, int w, int h) {
                 if (DrawToggleSwitch("Scanlines", &scan_on, "Overlay crisp horizontal scanlines")) {
                     gfx_copy.scanlines = scan_on ? 1 : 0;
                     queue_session(PSX_MENU_SESSION_SCANLINES, gfx_copy.scanlines);
+                }
+
+                DrawSubHeader("HD Remaster Textures & Sprites (Live)");
+                {
+                    GpuHdTextureDiag hd_diag{};
+                    gpu_hd_textures_get_diag(&hd_diag);
+                    if (g_font_small) ImGui::PushFont(g_font_small);
+                    ImGui::TextColored(hd_diag.replacements ? ImVec4(0.38f, 0.90f, 0.58f, 1.0f)
+                                                            : ImVec4(0.68f, 0.74f, 0.84f, 1.0f),
+                                       "HD Pack: %zu replacement(s) loaded  |  Dumped: %llu",
+                                       hd_diag.replacement_count,
+                                       static_cast<unsigned long long>(hd_diag.dumped_textures));
+                    if (g_font_small) ImGui::PopFont();
+                }
+
+                bool hd_on = cfg_copy.hd_textures_enabled != 0;
+                if (DrawToggleSwitch("Use HD Upscaled Textures & Sprites", &hd_on, "Toggle live between HD Remaster art and Original 1997 PS1 textures")) {
+                    cfg_copy.hd_textures_enabled = hd_on ? 1 : 0;
+                    g_pending_hd_apply.store(true);
+                    changed_any = true;
+                }
+
+                bool dump_on = cfg_copy.hd_texture_dump != 0;
+                if (DrawToggleSwitch("Dump New Textures While Playing", &dump_on, "Saves unseen backgrounds & NPC sprites to mods/hd_textures/dumps")) {
+                    cfg_copy.hd_texture_dump = dump_on ? 1 : 0;
+                    g_pending_hd_apply.store(true);
+                    changed_any = true;
+                }
+
+                if (ImGui::SmallButton("Reload HD Textures")) {
+                    g_pending_hd_reload.store(true);
+                    g_status_msg = "Reloading HD textures...";
+                    g_status_timer = 2.0;
                 }
 
                 if (restart_needed_copy) {
@@ -1480,7 +1532,6 @@ void tod_detach(void* /*ctx*/) {
         g_font_body = nullptr;
         g_font_title = nullptr;
         g_font_small = nullptr;
-        g_font_reborn = nullptr;
         g_gl_ready = false;
         g_last_ticks = 0;
     }
