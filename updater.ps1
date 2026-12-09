@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    GitHub Releases auto-updater for Tales of Destiny Recompiled (angelicrequiem/ToDRecomp).
+    GitHub Releases auto-updater for Tales of Destiny Reborn (angelicrequiem/ToDRecomp).
 .DESCRIPTION
     Checks https://api.github.com/repos/angelicrequiem/ToDRecomp/releases/latest
     against the local VERSION file. If a newer release exists, prompts to download,
@@ -24,7 +24,7 @@ $ProgressPreference = "SilentlyContinue"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $VersionFile = Join-Path $Root "VERSION"
 $BuildDir = Join-Path $Root "build-release"
-$ExeName = "Tales_of_Destiny_Recompiled"
+$ExeName = "Tales_of_Destiny_Reborn"
 
 function Parse-SemVer([string]$raw) {
     $clean = ($raw -replace '^[vV]', '').Trim()
@@ -51,7 +51,7 @@ $localVerStr = if (Test-Path $VersionFile) { (Get-Content $VersionFile -Raw).Tri
 $localVer = Parse-SemVer $localVerStr
 
 if (-not $Quiet) {
-    Write-Host "Tales of Destiny Recompiled Updater" -ForegroundColor Cyan
+    Write-Host "Tales of Destiny Reborn Updater" -ForegroundColor Cyan
     Write-Host "  Repository    : https://github.com/$Repo"
     Write-Host "  Local version : $localVerStr"
 }
@@ -156,14 +156,19 @@ try {
         New-Item -ItemType Directory -Path $BuildDir -Force | Out-Null
     }
 
+    $rootItems = @("updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat", "Launch_Tales_of_Destiny.bat", "Launch_Reborn_HD.bat", "launcher", "hd_remaster")
     Get-ChildItem -Path $stageDir -Force | ForEach-Object {
         if ($preserve -contains $_.Name) { return }
         if ($_.Name -eq "VERSION") {
             Copy-Item $_.FullName -Destination $VersionFile -Force
             return
         }
-        if ($_.Name -eq "updater.ps1" -or $_.Name -eq "Launch_Tales_of_Destiny.bat") {
-            Copy-Item $_.FullName -Destination (Join-Path $Root $_.Name) -Force
+        if ($rootItems -contains $_.Name) {
+            if ($_.PSIsContainer) {
+                Copy-Item $_.FullName -Destination $Root -Recurse -Force
+            } else {
+                Copy-Item $_.FullName -Destination (Join-Path $Root $_.Name) -Force
+            }
             return
         }
         $dest = Join-Path $BuildDir $_.Name
@@ -178,7 +183,7 @@ try {
     Write-Host "Updated successfully to $remoteTag!" -ForegroundColor Green
 
     if ($Relaunch) {
-        $launcher = Join-Path $Root "Launch_Tales_of_Destiny.bat"
+        $launcher = Join-Path $Root "Launch_Tales_of_Destiny_Reborn.bat"
         if (Test-Path $launcher) {
             Start-Process -FilePath $launcher
         }

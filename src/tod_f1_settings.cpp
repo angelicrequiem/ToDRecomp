@@ -245,7 +245,7 @@ void load_settings_file_locked() {
 void save_settings_file(const TodModSettings& s) {
     std::ofstream f(kSettingsFilename, std::ios::trunc);
     if (!f.is_open()) return;
-    f << "# Tales of Destiny Recompiled — F1 Settings\n\n";
+    f << "# Tales of Destiny Reborn — F1 Settings\n\n";
     f << "[widescreen]\n";
     f << "enabled = " << (s.widescreen_enabled ? "true" : "false") << "\n";
     f << "aspect_preset = " << s.aspect_preset << "\n";
@@ -1026,7 +1026,7 @@ void tod_draw(void* /*ctx*/, int w, int h) {
             ImGui::TextColored(ImVec4(0.95f, 0.97f, 1.00f, 1.0f), "Tales of Destiny");
             if (g_font_title) ImGui::PopFont();
             if (g_font_small) ImGui::PushFont(g_font_small);
-            ImGui::TextColored(ImVec4(0.95f, 0.82f, 0.48f, 1.0f), "REBORN  |  v0.1.0");
+            ImGui::TextColored(ImVec4(0.95f, 0.82f, 0.48f, 1.0f), "REBORN  |  v0.2.0");
             if (g_font_small) ImGui::PopFont();
             ImGui::Spacing();
             ImGui::Separator();

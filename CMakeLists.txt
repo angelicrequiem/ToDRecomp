@@ -13,7 +13,7 @@ if(NOT EXISTS "${PSXRECOMP_ROOT}/runtime/runtime.cmake")
         "Set -DPSXRECOMP_ROOT=<path-to-psxrecomp>.")
 endif()
 
-project(TalesOfDestinyRecomp LANGUAGES C CXX)
+project(TalesOfDestinyReborn LANGUAGES C CXX)
 
 set(PSX_RECOMP_UI ON CACHE BOOL "Build the shared recomp-ui Dear ImGui launcher")
 set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui" CACHE PATH "Path to recomp-ui")
@@ -35,7 +35,7 @@ endif()
 psxrecomp_add_game_runtime(psx-runtime
     PRELOADED_MODS_DIR "${PSX_PRELOADED_MODS}"
     ENABLE_SETUP_WIZARD
-    WINDOW_TITLE "Tales of Destiny Recompiled"
+    WINDOW_TITLE "Tales of Destiny Reborn"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
     MAX_PLAYERS 4
     ${_TOD_BOXART_ARGS}

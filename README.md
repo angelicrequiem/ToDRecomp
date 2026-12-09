@@ -1,6 +1,6 @@
-# Tales of Destiny Recompiled (PS1, USA `SLUS-00626`)
+# Tales of Destiny Reborn (PS1, USA `SLUS-00626`)
 
-A static recompilation project for PlayStation 1's ***Tales of Destiny* (USA, `SLUS-00626`)**, powered by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+An HD Remaster static recompilation project for PlayStation 1's ***Tales of Destiny* (USA, `SLUS-00626`)**, powered by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
 
 > **Legal Notice:** This repository contains **only** original host code, mod hooks, voice-pack build tooling, and project configuration. No copyrighted PlayStation BIOS, retail disc images, box art, or recompiled game code are included. You must supply your own legal copy of *Tales of Destiny (USA)* (`SLUS-00626`).
 
@@ -8,6 +8,10 @@ A static recompilation project for PlayStation 1's ***Tales of Destiny* (USA, `S
 
 ## Features
 
+- **Modern Graphical Launcher & Updater** (`Launch_Tales_of_Destiny_Reborn.bat` / `launcher/ToDRebornLauncher.ps1`):
+  - Full **Settings (F1)** tab synced directly with the in-game overlay, live **HD Textures vs Original PS1** toggle, local GPU batch upscaler trigger (`hd_remaster/run_upscaler.ps1`), and built-in GitHub Releases updater with a live progress bar and SHA-256 verification.
+- **Native 4x HD Texture & NPC Sprite Replacement** (`mods/hd_textures/`):
+  - Includes a custom 4x HD *Tales of Destiny REBORN* title screen logo, live **HD vs Original** toggle, and built-in Texture Dump Mode + local Vulkan GPU upscaler (`realesrgan-ncnn-vulkan`).
 - **Modern In-Game F1 Settings Overlay** (`src/tod_f1_settings.cpp`):
   - **Graphics:** Internal Resolution (`1x`–`8x` / 4K), Display Mode, Window Scale, VSync, Supersampling, Frame Generation, Texture Filtering (`Nearest`, `Bilinear`, `xBR`), Anti-Aliasing (`FXAA`, `FXAA HQ`), Dithering / True Color, Display Smoothing, PGXP Geometry Correction, CRT Shader Filter, and Scanlines.
   - **Widescreen:** Live Aspect Ratio (`4:3`, `16:9`, `16:10`, `21:9`, `Adaptive`), Projection Mode (`GTE Squash` / `Native-Wide`), and Proportional HUD.
@@ -38,7 +42,7 @@ python psxrecomp/tools/psxrecomp_cli.py build --disc "disc/Tales of Destiny (USA
 ```
 
 ### 4. Launch
-Double-click `Launch_Tales_of_Destiny.bat` (press **F1** in-game to open the settings overlay).
+Double-click `Launch_Tales_of_Destiny_Reborn.bat` (press **F1** in-game to open the settings overlay).
 
 ---
 

@@ -9,7 +9,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $Root            = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $BuildDir        = Join-Path $Root "build-release"
-$ExePath         = Join-Path $BuildDir "Tales_of_Destiny_Reborn_HD.exe"
+$ExePath         = Join-Path $BuildDir "Tales_of_Destiny_Reborn.exe"
+if (-not (Test-Path $ExePath)) { $ExePath = Join-Path $BuildDir "Tales_of_Destiny_Reborn_HD.exe" }
 if (-not (Test-Path $ExePath)) { $ExePath = Join-Path $BuildDir "Tales_of_Destiny_Recompiled.exe" }
 $VersionFile     = Join-Path $Root "VERSION"
 $TodSettingsFile = Join-Path $BuildDir "tod_settings.toml"
@@ -125,7 +126,7 @@ function Compare-SemVer($a, $b) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tales of Destiny: Reborn — HD Remaster Launcher"
+        Title="Tales of Destiny Reborn — Launcher"
         Width="940" Height="640"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
@@ -1159,11 +1160,17 @@ $BtnUpdate.Add_Click({
                 $stage = Join-Path $tmpDir "extracted"
                 [IO.Compression.ZipFile]::ExtractToDirectory($zipDest, $stage)
                 $preserve = @("disc", "bios", "saves", "tod_settings.toml", "tod_voice.log", ".env")
+                $rootItems = @("updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat", "Launch_Tales_of_Destiny.bat", "Launch_Reborn_HD.bat", "launcher", "hd_remaster")
+                foreach ($pname in @("Tales_of_Destiny_Reborn", "Tales_of_Destiny_Reborn_HD", "Tales_of_Destiny_Recompiled")) {
+                    Get-Process -Name $pname -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+                }
                 Get-ChildItem -Path $stage -Force | ForEach-Object {
                     if ($preserve -contains $_.Name) { return }
                     if ($_.Name -eq "VERSION") { Copy-Item $_.FullName -Destination $VersionFile -Force; return }
-                    if ($_.Name -eq "updater.ps1" -or $_.Name -eq "Launch_Tales_of_Destiny.bat") {
-                        Copy-Item $_.FullName -Destination (Join-Path $Root $_.Name) -Force; return
+                    if ($rootItems -contains $_.Name) {
+                        if ($_.PSIsContainer) { Copy-Item $_.FullName -Destination $Root -Recurse -Force }
+                        else { Copy-Item $_.FullName -Destination (Join-Path $Root $_.Name) -Force }
+                        return
                     }
                     if ($_.PSIsContainer) { Copy-Item $_.FullName -Destination $BuildDir -Recurse -Force }
                     else { Copy-Item $_.FullName -Destination (Join-Path $BuildDir $_.Name) -Force }

@@ -1,10 +1,11 @@
 ﻿<#
 .SYNOPSIS
-    Packages a clean Windows GitHub Release zip + SHA-256 checksum for ToDRecomp.
+    Packages a clean Windows GitHub Release zip + SHA-256 checksum for Tales of Destiny Reborn.
 .DESCRIPTION
-    Creates dist/TalesOfDestinyRecomp-v<VERSION>-win64.zip and .sha256 containing
-    the compiled runtime, launcher scripts, and configs — strictly excluding retail
-    BIOS (SCPH1001.BIN), disc images, user saves, logs, and voice pack WAVs.
+    Creates dist/TalesOfDestinyReborn-v<VERSION>-win64.zip and .sha256 containing
+    the compiled runtime, modern WPF launcher, HD texture replacements, upscaler script,
+    and configs — strictly excluding retail BIOS (SCPH1001.BIN), disc images, user saves,
+    logs, upscaler binaries, and voice pack WAVs.
 #>
 [CmdletBinding()]
 param()
@@ -17,7 +18,7 @@ $BuildDir = Join-Path $Root "build-release"
 $DistDir = Join-Path $Root "dist"
 New-Item -ItemType Directory -Path $DistDir -Force | Out-Null
 
-$Exe = Join-Path $BuildDir "Tales_of_Destiny_Recompiled.exe"
+$Exe = Join-Path $BuildDir "Tales_of_Destiny_Reborn.exe"
 if (-not (Test-Path $Exe)) {
     throw "Executable not found: $Exe. Build Release first."
 }
@@ -32,9 +33,18 @@ try {
         $src = Join-Path $BuildDir $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
     }
-    foreach ($f in @("VERSION", "updater.ps1", "Launch_Tales_of_Destiny.bat")) {
+    foreach ($f in @("VERSION", "updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat", "Launch_Tales_of_Destiny.bat")) {
         $src = Join-Path $Root $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
+    }
+    $LauncherDir = Join-Path $Root "launcher"
+    if (Test-Path $LauncherDir) {
+        Copy-Item $LauncherDir -Destination (Join-Path $Stage "launcher") -Recurse -Force
+    }
+    $UpscalerScript = Join-Path $Root "hd_remaster\run_upscaler.ps1"
+    if (Test-Path $UpscalerScript) {
+        New-Item -ItemType Directory -Path (Join-Path $Stage "hd_remaster") -Force | Out-Null
+        Copy-Item $UpscalerScript -Destination (Join-Path $Stage "hd_remaster\run_upscaler.ps1") -Force
     }
     $BundledMods = Join-Path $BuildDir "mods\bundled"
     if (Test-Path $BundledMods) {
@@ -47,7 +57,7 @@ try {
         Copy-Item $HdReps -Destination (Join-Path $Stage "mods\hd_textures\replacements") -Recurse -Force
     }
 
-    $ZipName = "TalesOfDestinyRecomp-v$Ver-win64.zip"
+    $ZipName = "TalesOfDestinyReborn-v$Ver-win64.zip"
     $ZipPath = Join-Path $DistDir $ZipName
     if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
