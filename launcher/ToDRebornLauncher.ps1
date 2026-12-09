@@ -1116,14 +1116,14 @@ $BtnUpdate.Add_Click({
     }
 
     # Download with live progress bar via WebClient.DownloadFileAsync
-    $info = $script:PendingRelease
-    $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("todreborn_dl_" + [guid]::NewGuid().ToString("N"))
-    New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
-    $zipDest = Join-Path $tmpDir $info.Zip.name
+    $script:DlInfo    = $script:PendingRelease
+    $script:DlTmpDir  = Join-Path ([IO.Path]::GetTempPath()) ("todreborn_dl_" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $script:DlTmpDir -Force | Out-Null
+    $script:DlZipDest = Join-Path $script:DlTmpDir $script:DlInfo.Zip.name
 
     $UpdateProgress.IsIndeterminate = $false
     $UpdateProgress.Value = 0
-    $StatusTxt.Text = "Downloading $($info.Zip.name)..."
+    $StatusTxt.Text = "Downloading $($script:DlInfo.Zip.name)..."
     $BtnPlay.IsEnabled = $false
 
     $wc = New-Object System.Net.WebClient
@@ -1132,19 +1132,25 @@ $BtnUpdate.Add_Click({
 
     $wc.Add_DownloadProgressChanged({
         param($s, $e)
+        $script:DlPct    = $e.ProgressPercentage
+        $script:DlMbRecv = [math]::Round($e.BytesReceived / 1MB, 1)
+        $script:DlMbTot  = [math]::Round($e.TotalBytesToReceive / 1MB, 1)
         $win.Dispatcher.Invoke([Action]{
-            $UpdateProgress.Value = $e.ProgressPercentage
-            $mbRecv = [math]::Round($e.BytesReceived / 1MB, 1)
-            $mbTot  = [math]::Round($e.TotalBytesToReceive / 1MB, 1)
-            $ProgressPctTxt.Text = "$($e.ProgressPercentage)% ($mbRecv / $mbTot MB)"
+            $UpdateProgress.Value = $script:DlPct
+            $ProgressPctTxt.Text = "$($script:DlPct)% ($($script:DlMbRecv) / $($script:DlMbTot) MB)"
         })
     })
 
     $wc.Add_DownloadFileCompleted({
         param($s, $e)
+        $script:DlErr = $e.Error
         $win.Dispatcher.Invoke([Action]{
             try {
-                if ($e.Error) { throw $e.Error }
+                if ($script:DlErr) { throw $script:DlErr }
+                $info    = $script:DlInfo
+                $tmpDir  = $script:DlTmpDir
+                $zipDest = $script:DlZipDest
+
                 $StatusTxt.Text = "Verifying SHA-256 checksum..."
                 $win.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Background)
 
@@ -1157,6 +1163,7 @@ $BtnUpdate.Add_Click({
                 }
 
                 $StatusTxt.Text = "Installing update (preserving saves, BIOS, disc, voice pack)..."
+                $win.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Background)
                 $stage = Join-Path $tmpDir "extracted"
                 [IO.Compression.ZipFile]::ExtractToDirectory($zipDest, $stage)
                 $preserve = @("disc", "bios", "saves", "tod_settings.toml", "tod_voice.log", ".env")
@@ -1188,12 +1195,14 @@ $BtnUpdate.Add_Click({
             } finally {
                 $BtnUpdate.IsEnabled = $true
                 $BtnPlay.IsEnabled = $true
-                if (Test-Path $tmpDir) { Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+                if ($script:DlTmpDir -and (Test-Path $script:DlTmpDir)) {
+                    Remove-Item $script:DlTmpDir -Recurse -Force -ErrorAction SilentlyContinue
+                }
             }
         })
     })
 
-    $wc.DownloadFileAsync([Uri]$info.Zip.browser_download_url, $zipDest)
+    $wc.DownloadFileAsync([Uri]$script:DlInfo.Zip.browser_download_url, $script:DlZipDest)
 })
 
 $win.ShowDialog() | Out-Null
