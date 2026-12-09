@@ -1,0 +1,58 @@
+# Retail game assets, BIOS, & generated copyrighted C output (NEVER commit)
+disc/
+generated/
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.iso
+*.chd
+*.img
+*.sub
+*.sbi
+
+# Build outputs, downloaded toolchains, external deps, and packaged zips
+build/
+build-release/
+dist/
+toolchain/
+psxrecomp/
+recomp-ui/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.psxmod
+
+# Voice pack synthesized audio, caches, & secrets (NEVER commit API keys!)
+voice_pack/build/
+voice_pack/tools/
+*.wav
+*.mp3
+*.ogg
+*.env
+.env
+.env.*
+
+# Retail artwork (users supply or fetch locally)
+assets/
+launcher_assets/
+
+# User saves, runtime logs, & local preferences
+saves/
+tod_settings.toml
+tod_voice.log
+*.pst
+*.mcr
+*.mcd
+*.log
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

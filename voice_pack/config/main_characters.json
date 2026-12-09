@@ -1,0 +1,199 @@
+{
+  "project": "Tales of Destiny (1997)",
+  "era_and_tone": "Classic late-90s anime-inspired fantasy JRPG; energetic, heartfelt camaraderie and comedic banter balanced against tragic betrayal, aristocratic hubris, and ancient sci-fantasy gravitas",
+  "voice_casting": {
+    "playable_characters": {
+      "Stahn Aileron": {
+        "role": "Countryside Swordsman / Wielder of Dymlos",
+        "gender": "Male",
+        "age_range": "Late teens (19)",
+        "pitch": "Bright, earnest mid-high tenor",
+        "timbre": "Warm, open, energetic, and slightly naive",
+        "accent": "General American (rural, unpretentious)",
+        "pacing": "Lively and enthusiastic; rushes excitedly when chasing adventure, slows into simple, heartfelt sincerity when encouraging friends",
+        "tone_and_delivery": "Optimistic, big-hearted, and occasionally thick-headed, radiating pure shonen-hero warmth that naturally disarms cynical allies",
+        "voice_direction_prompt": "Speak as a 19-year-old country-born adventurer with a bright, warm tenor voice and an unpretentious General American accent. Keep the pacing lively and enthusiastic, balancing earnest, wide-eyed optimism with fierce, uncomplicated determination when protecting his friends."
+      },
+      "Rutee Katrea": {
+        "role": "Lens Hunter / Wielder of Atwight",
+        "gender": "Female",
+        "age_range": "Late teens (18)",
+        "pitch": "Mid-high, punchy soprano",
+        "timbre": "Crisp, street-smart, sharp-tongued, with hidden warmth",
+        "accent": "General American (snappy, urban)",
+        "pacing": "Brisk, reactive, and animated; talks fast when haggling or scolding Stahn, softens noticeably when her protective side shows",
+        "tone_and_delivery": "Greedy and pragmatic on the surface, masking a deeply selfless, big-sister heart dedicated to supporting her orphanage",
+        "voice_direction_prompt": "Speak as a sharp-witted, 18-year-old treasure hunter with a crisp, punchy mid-high voice and a snappy General American accent. Keep the pacing brisk and reactive—feisty and money-minded during banter, yet dropping into genuine, tender warmth whenever her guarded compassion slips out."
+      },
+      "Leon Magnus": {
+        "role": "Seinegald Officer / Wielder of Chaltier",
+        "gender": "Male",
+        "age_range": "Mid-teens (16)",
+        "pitch": "Cool, refined high baritone / low tenor",
+        "timbre": "Sharp, clipped, aristocratic, and tightly wound",
+        "accent": "Crisp, understated British or formal Mid-Atlantic",
+        "pacing": "Controlled, precise, and brisk; cuts off nonsense quickly, with rare cracks of raw vulnerability",
+        "tone_and_delivery": "Aloof, acerbic, and fiercely proud, hiding immense emotional pain, loneliness, and devotion beneath a razor-sharp exterior",
+        "voice_direction_prompt": "Speak as a prodigy 16-year-old swordsman with a cool, sharp, slightly refined voice and a crisp Mid-Atlantic accent. Maintain controlled, clipped pacing and an aloof, biting tone that masks deep-seated grief and fierce, quiet loyalty."
+      },
+      "Philia Felice": {
+        "role": "Straylize Priestess / Wielder of Clemente",
+        "gender": "Female",
+        "age_range": "Late teens (19)",
+        "pitch": "Soft, clear lyric soprano",
+        "timbre": "Gentle, polite, slightly shy, yet intellectually focused",
+        "accent": "Soft, articulate General American or light British",
+        "pacing": "Measured, courteous, and slightly hesitant in social moments, becoming crisp and confident when discussing science, alchemy, or moral conviction",
+        "tone_and_delivery": "Kind, studious, and sheltered, gradually blooming into a courageous, principled young woman who refuses to look away from injustice",
+        "voice_direction_prompt": "Speak as a gentle, 19-year-old priestess and scholar with a soft, clear soprano voice and polite, articulate diction. Keep the pacing measured and courteous, blending quiet shyness with steady, heartfelt conviction when standing up for what is right."
+      },
+      "Garr Kelvin": {
+        "role": "Crown Prince of Phandaria / Wielder of Igtenos",
+        "gender": "Male",
+        "age_range": "Early 20s (23)",
+        "pitch": "Smooth, grounded baritone",
+        "timbre": "Warm, dignified, calm, and reassuring",
+        "accent": "Refined British (natural, regal without arrogance)",
+        "pacing": "Steady, unhurried, and composed; speaks with the natural poise of a reluctant leader",
+        "tone_and_delivery": "Humble, stoic, and deeply responsible—an archer-prince who prefers quiet competence over royal fanfare",
+        "voice_direction_prompt": "Speak as a humble, 23-year-old prince with a smooth, grounded baritone and a natural, refined British accent. Keep the pacing steady and composed, projecting calm authority, quiet warmth, and understated royal duty."
+      },
+      "Mary Argent": {
+        "role": "Amnesiac Warrior",
+        "gender": "Female",
+        "age_range": "Mid-20s (24)",
+        "pitch": "Rich, steady alto",
+        "timbre": "Strong, grounded, warm, and slightly husky",
+        "accent": "General American (direct, no-nonsense)",
+        "pacing": "Even, deliberate, and unhurried; speaks plainly without wasting words",
+        "tone_and_delivery": "Dependable, level-headed, and fiercely strong, carrying a quiet, wistful ache over her missing memories",
+        "voice_direction_prompt": "Speak as a dependable, 24-year-old female warrior with a rich, steady alto voice and a direct General American accent. Keep the pacing even and unhurried, balancing calm, no-nonsense strength with a subtle, gentle warmth."
+      },
+      "Bruiser Khang": {
+        "role": "Arena Champion (Mighty Kongman)",
+        "gender": "Male",
+        "age_range": "Late 30s (39)",
+        "pitch": "Deep, booming baritone-bass",
+        "timbre": "Loud, gravelly, theatrical, and chest-heavy",
+        "accent": "General American (classic pro-wrestler bravado)",
+        "pacing": "Punchy, bombastic, and energetic; bellows boasts with dramatic flair",
+        "tone_and_delivery": "Boisterous, vain, and hilarious, yet genuinely good-natured and fiercely protective of the underdog",
+        "voice_direction_prompt": "Speak as a flamboyant, 39-year-old arena wrestling champion with a deep, booming, gravelly baritone and a loud General American accent. Deliver lines with bombastic, theatrical bravado and hearty, good-natured energy."
+      },
+      "Chelsea Tone": {
+        "role": "Young Archer / Garr's Admirer",
+        "gender": "Female",
+        "age_range": "Early teens (14)",
+        "pitch": "High, bright, youthful soprano",
+        "timbre": "Bubbly, earnest, slightly squeaky when flustered",
+        "accent": "General American (spirited, youthful)",
+        "pacing": "Fast, bouncy, and eager; tumbles enthusiastically through sentences",
+        "tone_and_delivery": "Cheerful, fiercely devoted to Garr, and determined to prove she is grown-up and reliable",
+        "voice_direction_prompt": "Speak as a spirited, 14-year-old apprentice archer with a high, bright, youthful soprano and an energetic General American accent. Keep the pacing fast, eager, and bubbly, full of earnest determination and playful enthusiasm."
+      },
+      "Johnny Shiden": {
+        "role": "Traveling Bard / Nobleman of Aquaveil",
+        "gender": "Male",
+        "age_range": "Mid-20s (26)",
+        "pitch": "Smooth, lyrical mid-baritone",
+        "timbre": "Velvety, charismatic, playful, and melodic",
+        "accent": "Light, suave Mid-Atlantic or smooth General American",
+        "pacing": "Relaxed, rhythmic, and stylish; delivers lines with effortless charm and comedic timing",
+        "tone_and_delivery": "Flirtatious, carefree, and theatrical on the surface, concealing sharp political instincts and genuine devotion to his homeland",
+        "voice_direction_prompt": "Speak as a suave, 26-year-old traveling bard with a smooth, velvety mid-baritone and a charismatic, rhythmic cadence. Keep the pacing relaxed and playful, balancing effortless theatrical charm with sudden, sharp-minded sincerity."
+      }
+    },
+    "swordians": {
+      "Dymlos": {
+        "role": "Sentient Fire Swordian (Stahn's Sword)",
+        "gender": "Male",
+        "age_range": "Ageless (sounds late 30s to 40s)",
+        "pitch": "Firm, resonant baritone",
+        "timbre": "Stern, metallic-edged, disciplined, and authoritative",
+        "accent": "Crisp, formal Mid-Atlantic / light British",
+        "pacing": "Brisk, military-crisp, and lecturing; exasperated sighs when correcting Stahn",
+        "tone_and_delivery": "Strict, duty-bound, and endlessly exasperated mentor who gradually develops genuine pride and affection for his reckless wielder",
+        "voice_direction_prompt": "Speak as an ancient, battle-hardened sentient sword with a firm, resonant baritone and a crisp, authoritative cadence. Keep the pacing brisk and disciplined—sounding like a strict, frequently exasperated military mentor whose stern exterior hides fierce loyalty."
+      },
+      "Atwight": {
+        "role": "Sentient Water Swordian (Rutee's Sword)",
+        "gender": "Female",
+        "age_range": "Ageless (sounds late 20s to early 30s)",
+        "pitch": "Warm, soothing mezzo-soprano",
+        "timbre": "Smooth, nurturing, poised, and gently amused",
+        "accent": "Soft, refined British or Mid-Atlantic",
+        "pacing": "Unhurried, calm, and reassuring",
+        "tone_and_delivery": "Maternal, perceptive, and empathetic, acting as the emotional anchor who gently teases Rutee and calms Dymlos",
+        "voice_direction_prompt": "Speak as a wise, nurturing sentient sword with a warm, soothing mezzo-soprano voice and a soft, refined accent. Keep the pacing calm and unhurried, projecting gentle maternal warmth, quiet wit, and steady emotional poise."
+      },
+      "Chaltier": {
+        "role": "Sentient Earth Swordian (Leon's Sword)",
+        "gender": "Male",
+        "age_range": "Ageless (sounds late teens to early 20s)",
+        "pitch": "Clear, earnest tenor",
+        "timbre": "Polite, loyal, slightly anxious, and sincere",
+        "accent": "Clean, formal British",
+        "pacing": "Measured and deferential, quickening with heartfelt worry whenever Leon pushes himself too far",
+        "tone_and_delivery": "Unwaveringly devoted, courteous, and compassionate—the one voice willing to gently challenge Leon's self-isolation",
+        "voice_direction_prompt": "Speak as a fiercely loyal, courteous sentient sword with a clear, earnest tenor and a clean, formal British accent. Keep the delivery polite, sincere, and deeply protective, carrying quiet concern for his master."
+      },
+      "Clemente": {
+        "role": "Sentient Light Swordian (Philia's Sword)",
+        "gender": "Male",
+        "age_range": "Ageless (sounds 50s to 60s)",
+        "pitch": "Rich, playful weathered baritone",
+        "timbre": "Warm, mischievous, gravelly, and scholarly",
+        "accent": "Refined, slightly theatrical British",
+        "pacing": "Leisurely, amused, and conversational",
+        "tone_and_delivery": "Wise, eccentric, and playfully flirtatious, offering sharp scientific and tactical insight with a grandfatherly wink",
+        "voice_direction_prompt": "Speak as an eccentric, wise-cracking elderly sage trapped in a sentient sword, with a warm, weathered baritone and a refined British accent. Keep the pacing leisurely and playfully amused, blending scholarly insight with mischievous charm."
+      },
+      "Igtenos": {
+        "role": "Sentient Wind Swordian (Garr's Sword)",
+        "gender": "Male",
+        "age_range": "Ageless (sounds 30s to 40s)",
+        "pitch": "Cool, composed baritone",
+        "timbre": "Crisp, dignified, austere, and resonant",
+        "accent": "Formal Received Pronunciation (British)",
+        "pacing": "Deliberate, dignified, and economical",
+        "tone_and_delivery": "Honorable, disciplined, and analytical, serving as a noble tactician and steady mirror to Garr's royal composure",
+        "voice_direction_prompt": "Speak as a noble, disciplined ancient knight within a sentient sword, with a cool, composed baritone and formal Received Pronunciation. Keep the pacing deliberate and dignified, delivering calm, analytical counsel with quiet honor."
+      }
+    },
+    "key_npcs_and_villains": {
+      "Hugo Gilchrist": {
+        "role": "President of Oberon Corporation / Primary Antagonist",
+        "gender": "Male",
+        "age_range": "40s",
+        "pitch": "Deep, polished baritone",
+        "timbre": "Silky, commanding, charismatic, with a chillingly hollow undertone",
+        "accent": "Aristocratic British (RP) or elevated Mid-Atlantic",
+        "pacing": "Smooth, deliberate, and utterly self-assured; shifts into cold, ruthless finality when his mask drops",
+        "tone_and_delivery": "Refined corporate magnate and calculating manipulator who treats even his own family as chess pieces in pursuit of godhood",
+        "voice_direction_prompt": "Speak as a charismatic, ruthless aristocratic mastermind with a deep, silky baritone and formal Received Pronunciation. Maintain smooth, deliberate pacing and cultured charm that seamlessly turns ice-cold, manipulative, and quietly terrifying."
+      },
+      "Miktran (Kronos)": {
+        "role": "Ancient Aeth'er King / Final Antagonist",
+        "gender": "Male",
+        "age_range": "Ageless (ancient sovereign)",
+        "pitch": "Deep, booming bass-baritone",
+        "timbre": "Imperious, resonant, echoing, and coldly divine",
+        "accent": "Archaic, grand aristocratic British",
+        "pacing": "Slow, ceremonial, and thunderous",
+        "tone_and_delivery": "Utterly supreme, detached, and merciless—viewing surface dwellers as obsolete tools to be purged",
+        "voice_direction_prompt": "Speak as an ancient, godlike sky-king with a deep, booming bass-baritone and an archaic, grand British accent. Use slow, ceremonial pacing and imperious, resonant authority, delivering judgments with cold, detached supremacy."
+      },
+      "Greybum": {
+        "role": "Rogue Priest / Opportunistic Villain",
+        "gender": "Male",
+        "age_range": "40s to 50s",
+        "pitch": "Mid-high, raspy, oily tenor",
+        "timbre": "Slick, nasal, smug, and unctuous",
+        "accent": "Exaggerated, theatrical British or sleazy Transatlantic",
+        "pacing": "Quick, gloating, and erratic; cackles or sneers when holding the upper hand, panics sharply when cornered",
+        "tone_and_delivery": "Cowardly, greedy, and shamelessly theatrical—a classic scheming traitor who revels in petty cruelty",
+        "voice_direction_prompt": "Speak as a slimy, power-hungry rogue priest with a raspy, oily mid-high tenor and a theatrical, sneering cadence. Keep the pacing quick and gloating, dripping with smug arrogance that cracks into shrill, cowardly panic when outmatched."
+      }
+    }
+  }
+}

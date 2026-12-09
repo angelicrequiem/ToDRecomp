@@ -1,0 +1,54 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Tales of Destiny"
+id = "SLUS-00626"
+players = 1
+exe = "disc/SLUS_006.26"
+disc = "H:\\LaunchBox\\Games\\Sony Playstation\\Tales of Destiny (USA).cue"
+load_address = "0x800A0000"
+entry_pc = "0x8014E8B4"
+text_size = "0x00114800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tales of Destiny (USA) (Track 1).bin"
+cue_name = "Tales of Destiny (USA).cue"
+boot_exe = "SLUS_006.26"
+known_sizes = [557790912]
+known_md5 = [
+  "21ca0eb29b32856d334a7cedbf5cc314",
+]
+known_sha1 = [
+  "d0d6d150b3b8abb53e0380cb328fbabef4d19c28",
+]
+known_crc32 = [
+  "bb5864ba",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tales of Destiny Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 2
+required_disc_fp = "529d40add9fce9d4b025ffb1a551b861e17fa288c2283ba14a3bdb4c68f1d812"

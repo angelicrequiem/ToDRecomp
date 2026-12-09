@@ -1,0 +1,1616 @@
+{
+  "stahn": {
+    "display_name": "Stahn Aileron",
+    "role": "main",
+    "gender": "MALE",
+    "age_range": "Late teens (19)",
+    "prebuilt_voice": "Puck",
+    "default_style": "bright, earnest, enthusiastic young country swordsman",
+    "aliases": [
+      "Stahn",
+      "Stahn Aileron"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a 19-year-old country-born adventurer with a bright, warm tenor voice and an unpretentious General American accent. Keep the pacing lively and enthusiastic, balancing earnest, wide-eyed optimism with fierce, uncomplicated determination when protecting his friends."
+    },
+    "dictionary": {
+      "role": "Countryside Swordsman / Wielder of Dymlos",
+      "gender": "Male",
+      "age_range": "Late teens (19)",
+      "pitch": "Bright, earnest mid-high tenor",
+      "timbre": "Warm, open, energetic, and slightly naive",
+      "accent": "General American (rural, unpretentious)",
+      "pacing": "Lively and enthusiastic; rushes excitedly when chasing adventure, slows into simple, heartfelt sincerity when encouraging friends",
+      "tone_and_delivery": "Optimistic, big-hearted, and occasionally thick-headed, radiating pure shonen-hero warmth that naturally disarms cynical allies",
+      "voice_direction_prompt": "Speak as a 19-year-old country-born adventurer with a bright, warm tenor voice and an unpretentious General American accent. Keep the pacing lively and enthusiastic, balancing earnest, wide-eyed optimism with fierce, uncomplicated determination when protecting his friends."
+    }
+  },
+  "rutee": {
+    "display_name": "Rutee Katrea",
+    "role": "main",
+    "gender": "FEMALE",
+    "age_range": "Late teens (18)",
+    "prebuilt_voice": "Kore",
+    "default_style": "crisp, feisty, sharp-tongued treasure hunter with hidden warmth",
+    "aliases": [
+      "Rutee",
+      "Rutee Katrea"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a sharp-witted, 18-year-old treasure hunter with a crisp, punchy mid-high voice and a snappy General American accent. Keep the pacing brisk and reactive—feisty and money-minded during banter, yet dropping into genuine, tender warmth whenever her guarded compassion slips out."
+    },
+    "dictionary": {
+      "role": "Lens Hunter / Wielder of Atwight",
+      "gender": "Female",
+      "age_range": "Late teens (18)",
+      "pitch": "Mid-high, punchy soprano",
+      "timbre": "Crisp, street-smart, sharp-tongued, with hidden warmth",
+      "accent": "General American (snappy, urban)",
+      "pacing": "Brisk, reactive, and animated; talks fast when haggling or scolding Stahn, softens noticeably when her protective side shows",
+      "tone_and_delivery": "Greedy and pragmatic on the surface, masking a deeply selfless, big-sister heart dedicated to supporting her orphanage",
+      "voice_direction_prompt": "Speak as a sharp-witted, 18-year-old treasure hunter with a crisp, punchy mid-high voice and a snappy General American accent. Keep the pacing brisk and reactive—feisty and money-minded during banter, yet dropping into genuine, tender warmth whenever her guarded compassion slips out."
+    }
+  },
+  "leon": {
+    "display_name": "Leon Magnus",
+    "role": "main",
+    "gender": "MALE",
+    "age_range": "Mid-teens (16)",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "cool, clipped, aloof aristocratic prodigy masking deep grief",
+    "aliases": [
+      "Leon",
+      "Leon Magnus",
+      "Emilio"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a prodigy 16-year-old swordsman with a cool, sharp, slightly refined voice and a crisp Mid-Atlantic accent. Maintain controlled, clipped pacing and an aloof, biting tone that masks deep-seated grief and fierce, quiet loyalty."
+    },
+    "dictionary": {
+      "role": "Seinegald Officer / Wielder of Chaltier",
+      "gender": "Male",
+      "age_range": "Mid-teens (16)",
+      "pitch": "Cool, refined high baritone / low tenor",
+      "timbre": "Sharp, clipped, aristocratic, and tightly wound",
+      "accent": "Crisp, understated British or formal Mid-Atlantic",
+      "pacing": "Controlled, precise, and brisk; cuts off nonsense quickly, with rare cracks of raw vulnerability",
+      "tone_and_delivery": "Aloof, acerbic, and fiercely proud, hiding immense emotional pain, loneliness, and devotion beneath a razor-sharp exterior",
+      "voice_direction_prompt": "Speak as a prodigy 16-year-old swordsman with a cool, sharp, slightly refined voice and a crisp Mid-Atlantic accent. Maintain controlled, clipped pacing and an aloof, biting tone that masks deep-seated grief and fierce, quiet loyalty."
+    }
+  },
+  "philia": {
+    "display_name": "Philia Felice",
+    "role": "main",
+    "gender": "FEMALE",
+    "age_range": "Late teens (19)",
+    "prebuilt_voice": "Leda",
+    "default_style": "gentle, polite, studious young priestess with quiet moral resolve",
+    "aliases": [
+      "Philia",
+      "Philia Felice"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a gentle, 19-year-old priestess and scholar with a soft, clear soprano voice and polite, articulate diction. Keep the pacing measured and courteous, blending quiet shyness with steady, heartfelt conviction when standing up for what is right."
+    },
+    "dictionary": {
+      "role": "Straylize Priestess / Wielder of Clemente",
+      "gender": "Female",
+      "age_range": "Late teens (19)",
+      "pitch": "Soft, clear lyric soprano",
+      "timbre": "Gentle, polite, slightly shy, yet intellectually focused",
+      "accent": "Soft, articulate General American or light British",
+      "pacing": "Measured, courteous, and slightly hesitant in social moments, becoming crisp and confident when discussing science, alchemy, or moral conviction",
+      "tone_and_delivery": "Kind, studious, and sheltered, gradually blooming into a courageous, principled young woman who refuses to look away from injustice",
+      "voice_direction_prompt": "Speak as a gentle, 19-year-old priestess and scholar with a soft, clear soprano voice and polite, articulate diction. Keep the pacing measured and courteous, blending quiet shyness with steady, heartfelt conviction when standing up for what is right."
+    }
+  },
+  "garr": {
+    "display_name": "Garr Kelvin",
+    "role": "main",
+    "gender": "MALE",
+    "age_range": "Early 20s (23)",
+    "prebuilt_voice": "Orus",
+    "default_style": "calm, dignified, humble crown prince with quiet authority",
+    "aliases": [
+      "Garr",
+      "Garr Kelvin",
+      "Woodrow",
+      "Woodrow Kelvin"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a humble, 23-year-old prince with a smooth, grounded baritone and a natural, refined British accent. Keep the pacing steady and composed, projecting calm authority, quiet warmth, and understated royal duty."
+    },
+    "dictionary": {
+      "role": "Crown Prince of Phandaria / Wielder of Igtenos",
+      "gender": "Male",
+      "age_range": "Early 20s (23)",
+      "pitch": "Smooth, grounded baritone",
+      "timbre": "Warm, dignified, calm, and reassuring",
+      "accent": "Refined British (natural, regal without arrogance)",
+      "pacing": "Steady, unhurried, and composed; speaks with the natural poise of a reluctant leader",
+      "tone_and_delivery": "Humble, stoic, and deeply responsible—an archer-prince who prefers quiet competence over royal fanfare",
+      "voice_direction_prompt": "Speak as a humble, 23-year-old prince with a smooth, grounded baritone and a natural, refined British accent. Keep the pacing steady and composed, projecting calm authority, quiet warmth, and understated royal duty."
+    }
+  },
+  "mary": {
+    "display_name": "Mary Argent",
+    "role": "main",
+    "gender": "FEMALE",
+    "age_range": "Mid-20s (24)",
+    "prebuilt_voice": "Aoede",
+    "default_style": "steady, direct, dependable warrior with subtle warmth",
+    "aliases": [
+      "Mary",
+      "Mary Argent"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a dependable, 24-year-old female warrior with a rich, steady alto voice and a direct General American accent. Keep the pacing even and unhurried, balancing calm, no-nonsense strength with a subtle, gentle warmth."
+    },
+    "dictionary": {
+      "role": "Amnesiac Warrior",
+      "gender": "Female",
+      "age_range": "Mid-20s (24)",
+      "pitch": "Rich, steady alto",
+      "timbre": "Strong, grounded, warm, and slightly husky",
+      "accent": "General American (direct, no-nonsense)",
+      "pacing": "Even, deliberate, and unhurried; speaks plainly without wasting words",
+      "tone_and_delivery": "Dependable, level-headed, and fiercely strong, carrying a quiet, wistful ache over her missing memories",
+      "voice_direction_prompt": "Speak as a dependable, 24-year-old female warrior with a rich, steady alto voice and a direct General American accent. Keep the pacing even and unhurried, balancing calm, no-nonsense strength with a subtle, gentle warmth."
+    }
+  },
+  "bruiser": {
+    "display_name": "Bruiser Khang",
+    "role": "main",
+    "gender": "MALE",
+    "age_range": "Late 30s (39)",
+    "prebuilt_voice": "Charon",
+    "default_style": "booming, bombastic, theatrical arena champion with hearty bravado",
+    "aliases": [
+      "Bruiser",
+      "Bruiser Khang",
+      "Khang",
+      "Kongman",
+      "Mighty Kongman"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a flamboyant, 39-year-old arena wrestling champion with a deep, booming, gravelly baritone and a loud General American accent. Deliver lines with bombastic, theatrical bravado and hearty, good-natured energy."
+    },
+    "dictionary": {
+      "role": "Arena Champion (Mighty Kongman)",
+      "gender": "Male",
+      "age_range": "Late 30s (39)",
+      "pitch": "Deep, booming baritone-bass",
+      "timbre": "Loud, gravelly, theatrical, and chest-heavy",
+      "accent": "General American (classic pro-wrestler bravado)",
+      "pacing": "Punchy, bombastic, and energetic; bellows boasts with dramatic flair",
+      "tone_and_delivery": "Boisterous, vain, and hilarious, yet genuinely good-natured and fiercely protective of the underdog",
+      "voice_direction_prompt": "Speak as a flamboyant, 39-year-old arena wrestling champion with a deep, booming, gravelly baritone and a loud General American accent. Deliver lines with bombastic, theatrical bravado and hearty, good-natured energy."
+    }
+  },
+  "chelsea": {
+    "display_name": "Chelsea Tone",
+    "role": "main",
+    "gender": "FEMALE",
+    "age_range": "Early teens (14)",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "high, bubbly, eager young apprentice archer full of spirit",
+    "aliases": [
+      "Chelsea",
+      "Chelsea Tone",
+      "Chelsea Torn"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a spirited, 14-year-old apprentice archer with a high, bright, youthful soprano and an energetic General American accent. Keep the pacing fast, eager, and bubbly, full of earnest determination and playful enthusiasm."
+    },
+    "dictionary": {
+      "role": "Young Archer / Garr's Admirer",
+      "gender": "Female",
+      "age_range": "Early teens (14)",
+      "pitch": "High, bright, youthful soprano",
+      "timbre": "Bubbly, earnest, slightly squeaky when flustered",
+      "accent": "General American (spirited, youthful)",
+      "pacing": "Fast, bouncy, and eager; tumbles enthusiastically through sentences",
+      "tone_and_delivery": "Cheerful, fiercely devoted to Garr, and determined to prove she is grown-up and reliable",
+      "voice_direction_prompt": "Speak as a spirited, 14-year-old apprentice archer with a high, bright, youthful soprano and an energetic General American accent. Keep the pacing fast, eager, and bubbly, full of earnest determination and playful enthusiasm."
+    }
+  },
+  "johnny": {
+    "display_name": "Johnny Shiden",
+    "role": "main",
+    "gender": "MALE",
+    "age_range": "Mid-20s (26)",
+    "prebuilt_voice": "Algenib",
+    "default_style": "smooth, velvety, playful traveling bard with effortless charm",
+    "aliases": [
+      "Johnny",
+      "Johnny Shiden",
+      "Karyl",
+      "Karyl Sheeden"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a suave, 26-year-old traveling bard with a smooth, velvety mid-baritone and a charismatic, rhythmic cadence. Keep the pacing relaxed and playful, balancing effortless theatrical charm with sudden, sharp-minded sincerity."
+    },
+    "dictionary": {
+      "role": "Traveling Bard / Nobleman of Aquaveil",
+      "gender": "Male",
+      "age_range": "Mid-20s (26)",
+      "pitch": "Smooth, lyrical mid-baritone",
+      "timbre": "Velvety, charismatic, playful, and melodic",
+      "accent": "Light, suave Mid-Atlantic or smooth General American",
+      "pacing": "Relaxed, rhythmic, and stylish; delivers lines with effortless charm and comedic timing",
+      "tone_and_delivery": "Flirtatious, carefree, and theatrical on the surface, concealing sharp political instincts and genuine devotion to his homeland",
+      "voice_direction_prompt": "Speak as a suave, 26-year-old traveling bard with a smooth, velvety mid-baritone and a charismatic, rhythmic cadence. Keep the pacing relaxed and playful, balancing effortless theatrical charm with sudden, sharp-minded sincerity."
+    }
+  },
+  "dymlos": {
+    "display_name": "Dymlos",
+    "role": "swordian",
+    "gender": "MALE",
+    "age_range": "Ageless (sounds late 30s to 40s)",
+    "prebuilt_voice": "Orus",
+    "default_style": "stern, military-crisp, exasperated sentient fire sword mentor",
+    "aliases": [
+      "Dymlos",
+      "Dymlos Timber"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an ancient, battle-hardened sentient sword with a firm, resonant baritone and a crisp, authoritative cadence. Keep the pacing brisk and disciplined—sounding like a strict, frequently exasperated military mentor whose stern exterior hides fierce loyalty."
+    },
+    "dictionary": {
+      "role": "Sentient Fire Swordian (Stahn's Sword)",
+      "gender": "Male",
+      "age_range": "Ageless (sounds late 30s to 40s)",
+      "pitch": "Firm, resonant baritone",
+      "timbre": "Stern, metallic-edged, disciplined, and authoritative",
+      "accent": "Crisp, formal Mid-Atlantic / light British",
+      "pacing": "Brisk, military-crisp, and lecturing; exasperated sighs when correcting Stahn",
+      "tone_and_delivery": "Strict, duty-bound, and endlessly exasperated mentor who gradually develops genuine pride and affection for his reckless wielder",
+      "voice_direction_prompt": "Speak as an ancient, battle-hardened sentient sword with a firm, resonant baritone and a crisp, authoritative cadence. Keep the pacing brisk and disciplined—sounding like a strict, frequently exasperated military mentor whose stern exterior hides fierce loyalty."
+    }
+  },
+  "atwight": {
+    "display_name": "Atwight",
+    "role": "swordian",
+    "gender": "FEMALE",
+    "age_range": "Ageless (sounds late 20s to early 30s)",
+    "prebuilt_voice": "Aoede",
+    "default_style": "warm, nurturing, poised sentient water sword with gentle wit",
+    "aliases": [
+      "Atwight",
+      "Atwight Eks"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a wise, nurturing sentient sword with a warm, soothing mezzo-soprano voice and a soft, refined accent. Keep the pacing calm and unhurried, projecting gentle maternal warmth, quiet wit, and steady emotional poise."
+    },
+    "dictionary": {
+      "role": "Sentient Water Swordian (Rutee's Sword)",
+      "gender": "Female",
+      "age_range": "Ageless (sounds late 20s to early 30s)",
+      "pitch": "Warm, soothing mezzo-soprano",
+      "timbre": "Smooth, nurturing, poised, and gently amused",
+      "accent": "Soft, refined British or Mid-Atlantic",
+      "pacing": "Unhurried, calm, and reassuring",
+      "tone_and_delivery": "Maternal, perceptive, and empathetic, acting as the emotional anchor who gently teases Rutee and calms Dymlos",
+      "voice_direction_prompt": "Speak as a wise, nurturing sentient sword with a warm, soothing mezzo-soprano voice and a soft, refined accent. Keep the pacing calm and unhurried, projecting gentle maternal warmth, quiet wit, and steady emotional poise."
+    }
+  },
+  "chaltier": {
+    "display_name": "Chaltier",
+    "role": "swordian",
+    "gender": "MALE",
+    "age_range": "Ageless (sounds late teens to early 20s)",
+    "prebuilt_voice": "Puck",
+    "default_style": "courteous, earnest, deeply loyal sentient earth sword",
+    "aliases": [
+      "Chaltier",
+      "Pierre de Chaltier"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a fiercely loyal, courteous sentient sword with a clear, earnest tenor and a clean, formal British accent. Keep the delivery polite, sincere, and deeply protective, carrying quiet concern for his master."
+    },
+    "dictionary": {
+      "role": "Sentient Earth Swordian (Leon's Sword)",
+      "gender": "Male",
+      "age_range": "Ageless (sounds late teens to early 20s)",
+      "pitch": "Clear, earnest tenor",
+      "timbre": "Polite, loyal, slightly anxious, and sincere",
+      "accent": "Clean, formal British",
+      "pacing": "Measured and deferential, quickening with heartfelt worry whenever Leon pushes himself too far",
+      "tone_and_delivery": "Unwaveringly devoted, courteous, and compassionate—the one voice willing to gently challenge Leon's self-isolation",
+      "voice_direction_prompt": "Speak as a fiercely loyal, courteous sentient sword with a clear, earnest tenor and a clean, formal British accent. Keep the delivery polite, sincere, and deeply protective, carrying quiet concern for his master."
+    }
+  },
+  "clemente": {
+    "display_name": "Clemente",
+    "role": "swordian",
+    "gender": "MALE",
+    "age_range": "Ageless (sounds 50s to 60s)",
+    "prebuilt_voice": "Charon",
+    "default_style": "playful, gravelly, eccentric elderly sage sentient light sword",
+    "aliases": [
+      "Clemente",
+      "Laville Clemente"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an eccentric, wise-cracking elderly sage trapped in a sentient sword, with a warm, weathered baritone and a refined British accent. Keep the pacing leisurely and playfully amused, blending scholarly insight with mischievous charm."
+    },
+    "dictionary": {
+      "role": "Sentient Light Swordian (Philia's Sword)",
+      "gender": "Male",
+      "age_range": "Ageless (sounds 50s to 60s)",
+      "pitch": "Rich, playful weathered baritone",
+      "timbre": "Warm, mischievous, gravelly, and scholarly",
+      "accent": "Refined, slightly theatrical British",
+      "pacing": "Leisurely, amused, and conversational",
+      "tone_and_delivery": "Wise, eccentric, and playfully flirtatious, offering sharp scientific and tactical insight with a grandfatherly wink",
+      "voice_direction_prompt": "Speak as an eccentric, wise-cracking elderly sage trapped in a sentient sword, with a warm, weathered baritone and a refined British accent. Keep the pacing leisurely and playfully amused, blending scholarly insight with mischievous charm."
+    }
+  },
+  "igtenos": {
+    "display_name": "Igtenos",
+    "role": "swordian",
+    "gender": "MALE",
+    "age_range": "Ageless (sounds 30s to 40s)",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "cool, dignified, austere ancient knight sentient wind sword",
+    "aliases": [
+      "Igtenos",
+      "Igtenos Minarde"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a noble, disciplined ancient knight within a sentient sword, with a cool, composed baritone and formal Received Pronunciation. Keep the pacing deliberate and dignified, delivering calm, analytical counsel with quiet honor."
+    },
+    "dictionary": {
+      "role": "Sentient Wind Swordian (Garr's Sword)",
+      "gender": "Male",
+      "age_range": "Ageless (sounds 30s to 40s)",
+      "pitch": "Cool, composed baritone",
+      "timbre": "Crisp, dignified, austere, and resonant",
+      "accent": "Formal Received Pronunciation (British)",
+      "pacing": "Deliberate, dignified, and economical",
+      "tone_and_delivery": "Honorable, disciplined, and analytical, serving as a noble tactician and steady mirror to Garr's royal composure",
+      "voice_direction_prompt": "Speak as a noble, disciplined ancient knight within a sentient sword, with a cool, composed baritone and formal Received Pronunciation. Keep the pacing deliberate and dignified, delivering calm, analytical counsel with quiet honor."
+    }
+  },
+  "hugo": {
+    "display_name": "Hugo Gilchrist",
+    "role": "villain",
+    "gender": "MALE",
+    "age_range": "40s",
+    "prebuilt_voice": "Charon",
+    "default_style": "silky, aristocratic, calculating corporate mastermind",
+    "aliases": [
+      "Hugo",
+      "Hugo Gilchrist"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a charismatic, ruthless aristocratic mastermind with a deep, silky baritone and formal Received Pronunciation. Maintain smooth, deliberate pacing and cultured charm that seamlessly turns ice-cold, manipulative, and quietly terrifying."
+    },
+    "dictionary": {
+      "role": "President of Oberon Corporation / Primary Antagonist",
+      "gender": "Male",
+      "age_range": "40s",
+      "pitch": "Deep, polished baritone",
+      "timbre": "Silky, commanding, charismatic, with a chillingly hollow undertone",
+      "accent": "Aristocratic British (RP) or elevated Mid-Atlantic",
+      "pacing": "Smooth, deliberate, and utterly self-assured; shifts into cold, ruthless finality when his mask drops",
+      "tone_and_delivery": "Refined corporate magnate and calculating manipulator who treats even his own family as chess pieces in pursuit of godhood",
+      "voice_direction_prompt": "Speak as a charismatic, ruthless aristocratic mastermind with a deep, silky baritone and formal Received Pronunciation. Maintain smooth, deliberate pacing and cultured charm that seamlessly turns ice-cold, manipulative, and quietly terrifying."
+    }
+  },
+  "miktran": {
+    "display_name": "Miktran (Kronos)",
+    "role": "villain",
+    "gender": "MALE",
+    "age_range": "Ageless (ancient sovereign)",
+    "prebuilt_voice": "Charon",
+    "default_style": "booming, ceremonial, imperious ancient sky-king",
+    "aliases": [
+      "Miktran",
+      "Kronos",
+      "Miktran (Kronos)"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an ancient, godlike sky-king with a deep, booming bass-baritone and an archaic, grand British accent. Use slow, ceremonial pacing and imperious, resonant authority, delivering judgments with cold, detached supremacy."
+    },
+    "dictionary": {
+      "role": "Ancient Aeth'er King / Final Antagonist",
+      "gender": "Male",
+      "age_range": "Ageless (ancient sovereign)",
+      "pitch": "Deep, booming bass-baritone",
+      "timbre": "Imperious, resonant, echoing, and coldly divine",
+      "accent": "Archaic, grand aristocratic British",
+      "pacing": "Slow, ceremonial, and thunderous",
+      "tone_and_delivery": "Utterly supreme, detached, and merciless—viewing surface dwellers as obsolete tools to be purged",
+      "voice_direction_prompt": "Speak as an ancient, godlike sky-king with a deep, booming bass-baritone and an archaic, grand British accent. Use slow, ceremonial pacing and imperious, resonant authority, delivering judgments with cold, detached supremacy."
+    }
+  },
+  "greybum": {
+    "display_name": "Greybum",
+    "role": "villain",
+    "gender": "MALE",
+    "age_range": "40s to 50s",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "raspy, oily, smug, theatrical scheming rogue priest",
+    "aliases": [
+      "Greybum",
+      "Grey"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a slimy, power-hungry rogue priest with a raspy, oily mid-high tenor and a theatrical, sneering cadence. Keep the pacing quick and gloating, dripping with smug arrogance that cracks into shrill, cowardly panic when outmatched."
+    },
+    "dictionary": {
+      "role": "Rogue Priest / Opportunistic Villain",
+      "gender": "Male",
+      "age_range": "40s to 50s",
+      "pitch": "Mid-high, raspy, oily tenor",
+      "timbre": "Slick, nasal, smug, and unctuous",
+      "accent": "Exaggerated, theatrical British or sleazy Transatlantic",
+      "pacing": "Quick, gloating, and erratic; cackles or sneers when holding the upper hand, panics sharply when cornered",
+      "tone_and_delivery": "Cowardly, greedy, and shamelessly theatrical—a classic scheming traitor who revels in petty cruelty",
+      "voice_direction_prompt": "Speak as a slimy, power-hungry rogue priest with a raspy, oily mid-high tenor and a theatrical, sneering cadence. Keep the pacing quick and gloating, dripping with smug arrogance that cracks into shrill, cowardly panic when outmatched."
+    }
+  },
+  "lilith": {
+    "display_name": "Lilith Aileron",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "youth",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "spunky, warm, lively country younger sister",
+    "aliases": [
+      "Lilith",
+      "Lilith Aileron",
+      "JaJzJJLilith"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a spunky, warm-hearted 19-year-old country girl with a bright, clear soprano voice and a friendly rural American accent. Lively, affectionate, and playfully bossy toward her older brother."
+    }
+  },
+  "marian": {
+    "display_name": "Marian Fustel",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "soft-spoken, gentle, devoted, poised young woman",
+    "aliases": [
+      "Marian",
+      "Marian Fustel"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a gentle, poised woman in her early twenties with a soft, warm mezzo-soprano and a delicate British accent. Quietly compassionate, courteous, and deeply caring."
+    }
+  },
+  "king_seinegald": {
+    "display_name": "King of Seinegald",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Orus",
+    "default_style": "regal, wise, measured monarch",
+    "aliases": [
+      "King of Seinegald",
+      "King",
+      "Seinegald King"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a noble, wise 55-year-old king with a deep, warm, resonant baritone and stately British Received Pronunciation. Calm, commanding, and benevolent."
+    }
+  },
+  "king_tiberius": {
+    "display_name": "King Tiberius",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "imperious, harsh, domineering tyrant king",
+    "aliases": [
+      "King Tiberius",
+      "Tiberius"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an arrogant, domineering 52-year-old warlord king with a booming, gravelly bass-baritone and sharp aristocratic British diction. Loud, impatient, and contemptuous."
+    }
+  },
+  "ilene": {
+    "display_name": "Ilene Rembrandt",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "refined, wistful, resolute noblewoman",
+    "aliases": [
+      "Ilene",
+      "Ilene Rembrandt"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an elegant, melancholic 30-year-old noblewoman with a rich, graceful lyric soprano and refined British accent. Poised, earnest, and quietly tragic."
+    }
+  },
+  "rembrandt": {
+    "display_name": "Rembrandt",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Orus",
+    "default_style": "distinguished, stern elder nobleman",
+    "aliases": [
+      "Rembrandt"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a distinguished 58-year-old aristocratic lord with a dry, dignified baritone and crisp British accent. Formal, guarded, and weary."
+    }
+  },
+  "baruk": {
+    "display_name": "Baruk",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "shrewd, confident, smooth Oberon director",
+    "aliases": [
+      "Baruk"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a shrewd, confident 42-year-old corporate executive and warrior with a smooth, resonant baritone and crisp American accent. Assured, pragmatic, and formidable."
+    }
+  },
+  "batista": {
+    "display_name": "Batista",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "brash, arrogant, hot-tempered military officer",
+    "aliases": [
+      "Batista"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a brash, cocky 34-year-old mercenary officer with a rough, aggressive mid-baritone and forceful American accent. Loud, sneering, and quick to anger."
+    }
+  },
+  "dalis": {
+    "display_name": "Dalis",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "gruff, earnest, haunted swordsman",
+    "aliases": [
+      "Dalis"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a weathered, earnest 28-year-old swordsman with a slightly raspy, grounded baritone and direct American accent. Serious, loyal, and burdened by regret."
+    }
+  },
+  "fayte": {
+    "display_name": "Fayte",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "stern, disciplined military commander",
+    "aliases": [
+      "Fayte",
+      "General Fayte"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a stern, disciplined 46-year-old military general with a firm, gravelly baritone and clipped British-inflected cadence. Direct, dutiful, and authoritative."
+    }
+  },
+  "raiker": {
+    "display_name": "Raiker",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Charon",
+    "default_style": "eccentric, enthusiastic elder scholar and inventor",
+    "aliases": [
+      "Raiker",
+      "Dr. Raiker"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as an eccentric, lively 65-year-old inventor and scholar with a slightly reedy, animated weathered tenor-baritone and bright American accent. Curious, excitable, and warm."
+    }
+  },
+  "reynolds": {
+    "display_name": "Reynolds",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Puck",
+    "default_style": "analytical, crisp, polite Oberon researcher",
+    "aliases": [
+      "Reynolds"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an articulate, analytical 32-year-old scientist with a clean, slightly brisk mid-tenor and tidy British accent. Intelligent, composed, and matter-of-fact."
+    }
+  },
+  "lydon": {
+    "display_name": "Lydon",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Algenib",
+    "default_style": "pompous, smug aristocratic officer",
+    "aliases": [
+      "Lydon"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a pompous, haughty 36-year-old aristocratic officer with a nasal, cultured baritone and exaggerated upper-class British accent. Smug, self-important, and condescending."
+    }
+  },
+  "gale": {
+    "display_name": "Gale",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "steady, dependable veteran soldier",
+    "aliases": [
+      "Gale"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a seasoned, dependable 35-year-old soldier with a firm, warm mid-baritone and straightforward American accent. Calm under pressure and loyal."
+    }
+  },
+  "captain_draconis": {
+    "display_name": "Draconis Captain",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "commanding, weathered airship captain",
+    "aliases": [
+      "Captain",
+      "Draconis Captain",
+      "Airship Captain"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a weathered, authoritative 48-year-old airship captain with a deep, steady baritone and crisp American accent. Decisive, no-nonsense, and protective of his crew."
+    }
+  },
+  "alba": {
+    "display_name": "Alba",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Charon",
+    "default_style": "warm, gruff, wise elderly master archer and grandfather",
+    "aliases": [
+      "Alba"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a kindly, weathered 68-year-old master archer and grandfather with a warm, gravelly baritone and rustic American accent. Steady, wise, and affectionate."
+    }
+  },
+  "cress": {
+    "display_name": "Cress Albane",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Puck",
+    "default_style": "earnest, heroic, determined young swordsman",
+    "aliases": [
+      "Cress",
+      "Cress Albane",
+      "Cless"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as an earnest, noble 18-year-old swordsman with a clear, confident tenor voice and neutral American accent. Sincere, courageous, and polite."
+    }
+  },
+  "arche": {
+    "display_name": "Arche Klein",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "youth",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "bubbly, playful, mischievous young half-elf witch",
+    "aliases": [
+      "Arche",
+      "Arche Klein"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a bubbly, mischievous 18-year-old girl with a bright, expressive soprano voice and cheerful American accent. Playful, energetic, and cheeky."
+    }
+  },
+  "grid": {
+    "display_name": "Grid",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "brash, cocky, loud-mouthed Lens hunter gang leader",
+    "aliases": [
+      "Grid"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a cocky, loud-mouthed 29-year-old treasure hunter rogue with a rough, brassy tenor-baritone and streetwise American accent. Brash, swaggering, and theatrical."
+    }
+  },
+  "walt": {
+    "display_name": "Walt",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "shrewd, pompous, greedy wealthy merchant",
+    "aliases": [
+      "Walt"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a shrewd, self-important 50-year-old wealthy tycoon with a slick, slightly nasal baritone and calculating American accent. Smug, businesslike, and condescending."
+    }
+  },
+  "ayles": {
+    "display_name": "Ayles",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "calm, observant, helpful guide",
+    "aliases": [
+      "Ayles"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a calm, helpful 34-year-old scholar-guide with a smooth, clear mid-baritone and gentle British accent. Informative, courteous, and composed."
+    }
+  },
+  "darzen": {
+    "display_name": "Darzen",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Orus",
+    "default_style": "loyal, deferential, seasoned retainer",
+    "aliases": [
+      "Darzen"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a loyal, dignified 46-year-old household retainer with a warm, respectful baritone and polished British accent. Courteous, protective, and steady."
+    }
+  },
+  "general_dryden": {
+    "display_name": "Supreme General Dryden",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "commanding, stern, veteran supreme general",
+    "aliases": [
+      "Dryden",
+      "General Dryden",
+      "Supreme General Dryden"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a stern, commanding 56-year-old supreme military general with a deep, booming baritone and crisp British military diction. Authoritative, resolute, and honorable."
+    }
+  },
+  "general_ashley": {
+    "display_name": "General Ashley",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Algenib",
+    "default_style": "dashing, dramatic, charismatic young general",
+    "aliases": [
+      "Ashley",
+      "General Ashley"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a dashing, dramatic 26-year-old military general with a smooth, theatrical tenor-baritone and expressive American accent. Confident, stylish, and gallant."
+    }
+  },
+  "general_lewein": {
+    "display_name": "General Lewein",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "disciplined, level-headed military general",
+    "aliases": [
+      "Lewein",
+      "General Lewein"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a disciplined, level-headed 38-year-old military general with a firm, steady baritone and clean American accent. Calm, tactical, and dependable."
+    }
+  },
+  "general_leen": {
+    "display_name": "General Leen",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "brisk, sharp, alert frontline general",
+    "aliases": [
+      "Leen",
+      "General Leen"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a sharp, energetic 32-year-old frontline general with a crisp, punchy mid-baritone and decisive American accent. Alert, direct, and fearless."
+    }
+  },
+  "general_vims": {
+    "display_name": "General Vims",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "stoic, austere, sword-devoted male general",
+    "aliases": [
+      "Vims",
+      "General Vims"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a stoic, austere 35-year-old master swordsman and military general with a cool, controlled baritone and clipped British accent. Intense, terse, and disciplined."
+    }
+  },
+  "general_isard": {
+    "display_name": "General Isard",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "grave, seasoned, patriotic veteran general",
+    "aliases": [
+      "Isard",
+      "General Isard"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a seasoned 48-year-old military general with a gravelly, earnest baritone and measured British accent. Serious, duty-bound, and diplomatic."
+    }
+  },
+  "general_melina": {
+    "display_name": "General Melina",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "poised, confident, commanding female general",
+    "aliases": [
+      "Melina",
+      "General Melina"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a poised, commanding 30-year-old female military general with a strong, resonant alto voice and crisp British accent. Confident, dignified, and inspiring."
+    }
+  },
+  "aunt_maggie": {
+    "display_name": "Auntie Maggie",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Aoede",
+    "default_style": "warm, cheerful, chatty country aunt",
+    "aliases": [
+      "Auntie Maggie",
+      "Aunt Maggie"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a warm, cheerful 48-year-old country village aunt with a rich, motherly alto voice and friendly rural American accent. Welcoming, lively, and caring."
+    }
+  },
+  "milly": {
+    "display_name": "Milly",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Kore",
+    "default_style": "spirited, candid young woman",
+    "aliases": [
+      "Milly"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a spirited, candid 21-year-old woman with a bright, clear mezzo-soprano and natural American accent. Expressive, direct, and lively."
+    }
+  },
+  "elena": {
+    "display_name": "Elena",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "gentle, earnest, thoughtful young woman",
+    "aliases": [
+      "Elena"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a gentle, thoughtful 23-year-old woman with a soft, warm lyric soprano and natural American accent. Kind, polite, and sincere."
+    }
+  },
+  "leianna": {
+    "display_name": "Leianna",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "warm, gracious, caring adult woman",
+    "aliases": [
+      "Leianna"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a warm, gracious 30-year-old woman with a soothing, clear alto voice and gentle American accent. Caring, calm, and hospitable."
+    }
+  },
+  "ishtar": {
+    "display_name": "Ishtar",
+    "role": "story_npc",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "ethereal, serene, mythic goddess",
+    "aliases": [
+      "Ishtar",
+      "Fake Ishtar",
+      "Ki"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a serene, ethereal young goddess with a clear, luminous soprano voice and graceful British accent. Regal, calm, and mysterious."
+    }
+  },
+  "berselius": {
+    "display_name": "Berselius",
+    "role": "swordian",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "solemn, resonant, ancient dark-lightning Swordian",
+    "aliases": [
+      "Berselius"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a solemn, ancient warrior spirit inside a legendary sword with a deep, resonant, echoing baritone and formal British cadence. Grave, noble, and commanding."
+    }
+  },
+  "professor_otto": {
+    "display_name": "Professor Otto",
+    "role": "story_npc",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Orus",
+    "default_style": "eccentric, enthusiastic, rapid-talking biologist",
+    "aliases": [
+      "Professor Otto"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as an eccentric, excitable 52-year-old biologist with a bright, animated mid-baritone and energetic American accent. Passionate, quirky, and scholarly."
+    }
+  },
+  "narrator": {
+    "display_name": "Narrator",
+    "role": "narrator",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Orus",
+    "default_style": "warm, classic late-90s fantasy JRPG storyteller",
+    "aliases": [
+      "Narrator",
+      "System"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a classic fantasy RPG narrator in his late forties with a warm, resonant, velvety baritone and subtle British cadence. Clear, evocative, and measured."
+    }
+  },
+  "npc_m_boy_1": {
+    "display_name": "Town Boy (Energetic)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "youth",
+    "prebuilt_voice": "Puck",
+    "default_style": "bright, curious, energetic youth",
+    "aliases": [
+      "Boy",
+      "Kid",
+      "Child"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A young adult male voice actor performing an energetic, curious town youth with a high, bright, lively voice and cheerful American accent."
+    }
+  },
+  "npc_m_young_1": {
+    "display_name": "Young Man (Friendly)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Puck",
+    "default_style": "casual, upbeat young townsman",
+    "aliases": [
+      "Young Man",
+      "Youth"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A friendly 21-year-old townsman speaking clear American English with a light, upbeat tenor voice and relaxed conversational pacing."
+    }
+  },
+  "npc_m_young_2": {
+    "display_name": "Young Man (Earnest)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Algenib",
+    "default_style": "sincere, slightly nervous young man",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "An earnest 23-year-old male apprentice speaking clear American English with a smooth mid-tenor voice, polite and slightly eager."
+    }
+  },
+  "npc_m_man_1": {
+    "display_name": "Townsman (Warm)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "warm, down-to-earth townsman",
+    "aliases": [
+      "Man",
+      "Villager",
+      "Townsman",
+      "Father"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A warm, down-to-earth 36-year-old male villager speaking clear American English with a steady, approachable mid-baritone voice."
+    }
+  },
+  "npc_m_man_2": {
+    "display_name": "Townsman (Gruff)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "gruff, practical working-class man",
+    "aliases": [
+      "Worker",
+      "Miner",
+      "Blacksmith"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A practical, hardworking 42-year-old craftsman speaking clear American English with a slightly gruff, grounded baritone voice."
+    }
+  },
+  "npc_m_guard_1": {
+    "display_name": "Guard (Crisp)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Orus",
+    "default_style": "alert, disciplined palace guard",
+    "aliases": [
+      "Guard",
+      "Gatekeeper",
+      "Sentry"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A disciplined 32-year-old castle guard speaking clear American English with a firm, resonant baritone and crisp military cadence."
+    }
+  },
+  "npc_m_soldier_1": {
+    "display_name": "Soldier (Seasoned)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "dutiful, rugged foot soldier",
+    "aliases": [
+      "Soldier",
+      "Knight",
+      "Trooper",
+      "Crew",
+      "Crewman"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A seasoned 35-year-old soldier speaking clear American English with a sturdy, slightly gravelly mid-baritone and brisk delivery."
+    }
+  },
+  "npc_m_sailor_1": {
+    "display_name": "Boatman / Sailor",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "mature",
+    "prebuilt_voice": "Charon",
+    "default_style": "hearty, weathered seafarer",
+    "aliases": [
+      "Boatman",
+      "Sailor",
+      "Fisherman"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A hearty, weathered 46-year-old harbor boatman speaking clear American English with a rich, salty baritone and jovial rhythm."
+    }
+  },
+  "npc_m_merchant_1": {
+    "display_name": "Merchant / Clerk",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Algenib",
+    "default_style": "cheery, enterprising shopkeeper",
+    "aliases": [
+      "Merchant",
+      "Shopkeeper",
+      "Clerk",
+      "Dealer",
+      "Innkeeper",
+      "Bartender",
+      "Oberon Corp Employee"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "An enterprising, hospitable 38-year-old shopkeeper speaking clear American English with an expressive, welcoming mid-baritone voice."
+    }
+  },
+  "npc_m_hunter_1": {
+    "display_name": "Lens Hunter",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "cocky, streetwise treasure hunter",
+    "aliases": [
+      "Lens Hunter",
+      "Hunter",
+      "Mercenary",
+      "Bandit"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A streetwise, slightly cocky 29-year-old treasure hunter speaking clear American English with a sharp, energetic tenor-baritone."
+    }
+  },
+  "npc_m_scientist_1": {
+    "display_name": "Scientist / Scholar",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Puck",
+    "default_style": "precise, bookish researcher",
+    "aliases": [
+      "Scientist",
+      "Researcher",
+      "Scholar",
+      "Doctor",
+      "Professor",
+      "Assistant"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A bookish, precise 34-year-old laboratory researcher speaking crisp British-inflected English with a clear, articulate tenor voice."
+    }
+  },
+  "npc_m_emcee_1": {
+    "display_name": "Arena Emcee / Announcer",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Algenib",
+    "default_style": "energetic, showbiz arena announcer",
+    "aliases": [
+      "Emcee",
+      "Announcer",
+      "Host"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "An energetic, theatrical 35-year-old arena announcer speaking American English with a booming, charismatic showman baritone."
+    }
+  },
+  "npc_m_elder_1": {
+    "display_name": "Old Man (Kind Elder)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Charon",
+    "default_style": "gentle, storytelling village elder",
+    "aliases": [
+      "Old Man",
+      "Elder",
+      "Grandpa",
+      "Grandfather",
+      "Priest",
+      "Monk"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A warm, gentle 70-year-old village elder speaking clear American English with a soft, weathered, kindly baritone and unhurried pacing."
+    }
+  },
+  "npc_m_elder_2": {
+    "display_name": "Old Man (Cantankerous)",
+    "role": "npc_archetype",
+    "gender": "MALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Charon",
+    "default_style": "crusty, opinionated old timer",
+    "aliases": [
+      "Mayor",
+      "Chief",
+      "Nobleman"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A crusty, opinionated 68-year-old elder speaking clear British-inflected English with a dry, raspy baritone and brisk, gruff cadence."
+    }
+  },
+  "npc_f_girl_1": {
+    "display_name": "Young Girl (Cheerful)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "youth",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "sweet, cheerful, bright youth",
+    "aliases": [
+      "Girl",
+      "Little Girl",
+      "Daughter"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A young adult female voice actor performing a sweet, cheerful town youth with a bright, clear high soprano voice and lively American accent."
+    }
+  },
+  "npc_f_girl_2": {
+    "display_name": "Lens Girl / Young Woman",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Kore",
+    "default_style": "spirited, confident young woman",
+    "aliases": [
+      "Lens Girl",
+      "Young Woman",
+      "Sister"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A spirited, upbeat 20-year-old young woman speaking clear American English with a bright, energetic soprano voice."
+    }
+  },
+  "npc_f_woman_1": {
+    "display_name": "Townswoman (Warm)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "warm, neighborly townswoman",
+    "aliases": [
+      "Woman",
+      "Villager Woman",
+      "Lady"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A warm, neighborly 32-year-old townswoman speaking clear American English with a pleasant, natural mezzo-soprano voice."
+    }
+  },
+  "npc_f_woman_2": {
+    "display_name": "Townswoman (Lively)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "expressive, gossipy townswoman",
+    "aliases": [
+      "Wife"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "An expressive, lively 36-year-old townswoman speaking clear American English with a rich, conversational alto-mezzo voice."
+    }
+  },
+  "npc_f_mother_1": {
+    "display_name": "Mother (Nurturing)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "caring, maternal, gentle mother",
+    "aliases": [
+      "Mother",
+      "Mom"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A caring, gentle 38-year-old mother speaking clear American English with a warm, soothing mezzo-soprano voice."
+    }
+  },
+  "npc_f_maid_1": {
+    "display_name": "Maid (Courteous)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "polite, soft-spoken estate maid",
+    "aliases": [
+      "Maid",
+      "Housemaid",
+      "Servant"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A polite, soft-spoken 24-year-old estate maid speaking refined British-inflected English with a clear, gentle soprano voice."
+    }
+  },
+  "npc_f_clerk_1": {
+    "display_name": "Front Desk / Sales Clerk",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "young_adult",
+    "prebuilt_voice": "Kore",
+    "default_style": "polished, friendly customer-service clerk",
+    "aliases": [
+      "Front Desk Clerk",
+      "Oberon Sales Clerk",
+      "Receptionist",
+      "Waitress",
+      "Server"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A cheerful, polished 25-year-old receptionist speaking clear American English with a crisp, welcoming mid-soprano voice."
+    }
+  },
+  "npc_f_priestess_1": {
+    "display_name": "Temple Priestess / Nun",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Leda",
+    "default_style": "serene, devout temple sister",
+    "aliases": [
+      "Priestess",
+      "Nun",
+      "Healer"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A serene, devout 30-year-old temple priestess speaking soft, articulate British-inflected English with a calm, airy soprano voice."
+    }
+  },
+  "npc_f_noble_1": {
+    "display_name": "Noblewoman (Poised)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "cultured, slightly haughty aristocrat",
+    "aliases": [
+      "Noblewoman",
+      "Duchess",
+      "Princess",
+      "Queen"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A cultured, poised 35-year-old aristocratic woman speaking crisp British Received Pronunciation with a refined mezzo-soprano voice."
+    }
+  },
+  "npc_f_scholar_1": {
+    "display_name": "Female Researcher",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Kore",
+    "default_style": "sharp, articulate researcher",
+    "aliases": [
+      "Librarian",
+      "Teacher"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A sharp, articulate 29-year-old scholar speaking clear American English with a crisp, intelligent alto-mezzo voice."
+    }
+  },
+  "npc_f_warrior_1": {
+    "display_name": "Female Guard / Adventurer",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Aoede",
+    "default_style": "confident, tough female adventurer",
+    "aliases": [
+      "Female Guard",
+      "Adventurer"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A confident, tough 28-year-old female adventurer speaking clear American English with a strong, resonant alto voice."
+    }
+  },
+  "npc_f_merchant_1": {
+    "display_name": "Female Shopkeeper",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "adult",
+    "prebuilt_voice": "Kore",
+    "default_style": "warm, bustling market vendor",
+    "aliases": [
+      "Vendor",
+      "Innkeeper Wife"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A lively, warm 40-year-old market shopkeeper speaking clear American English with a rich, upbeat mezzo voice."
+    }
+  },
+  "npc_f_elder_1": {
+    "display_name": "Old Woman (Kindly Elder)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Aoede",
+    "default_style": "warm, grandmotherly village elder",
+    "aliases": [
+      "Old Woman",
+      "Grandma",
+      "Grandmother",
+      "Old Lady"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A warm, grandmotherly 70-year-old village woman speaking clear American English with a gentle, slightly weathered alto voice and unhurried pace."
+    }
+  },
+  "npc_f_elder_2": {
+    "display_name": "Old Woman (Sharp Elder)",
+    "role": "npc_archetype",
+    "gender": "FEMALE",
+    "age_band": "elder",
+    "prebuilt_voice": "Leda",
+    "default_style": "witty, sharp-tongued elderly lady",
+    "aliases": [
+      "Matron",
+      "Fortune Teller"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A witty, sharp-minded 66-year-old elder woman speaking crisp British-inflected English with a dry, expressive weathered alto voice."
+    }
+  }
+}
