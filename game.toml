@@ -35,7 +35,7 @@ out_dir = "generated"
 strict = true
 
 [runtime]
-window_title = "Tales of Destiny Recompiled"
+window_title = "Tales of Destiny Reborn"
 memcard_dir = "saves"
 overlay_cache = true
 
