@@ -15,6 +15,7 @@ if (-not (Test-Path $ExePath)) { $ExePath = Join-Path $BuildDir "Tales_of_Destin
 $VersionFile     = Join-Path $Root "VERSION"
 $TodSettingsFile = Join-Path $BuildDir "tod_settings.toml"
 $EngSettingsFile = Join-Path $BuildDir "settings.toml"
+$HdUpscaleFile   = Join-Path $BuildDir "hd_upscaler.toml"
 $BoxartPath      = Join-Path $Root "assets\boxart.png"
 $HdRepDir        = Join-Path $BuildDir "mods\hd_textures\replacements"
 $HdDumpDir       = Join-Path $BuildDir "mods\hd_textures\dumps"
@@ -342,7 +343,8 @@ function Compare-SemVer($a, $b) {
                         <TextBlock Text="HD TEXTURE &amp; NPC UPSCALER (LOCAL GPU)" Style="{StaticResource SectionHead}"/>
                         <TextBlock x:Name="DumpCountTxt" Text="Dumped textures waiting to upscale: 0" FontSize="12.5" Foreground="#A7B8D6" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal">
-                            <Button x:Name="BtnUpscale" Style="{StaticResource SecondaryBtn}" Content="Upscale Dumped Textures &amp; NPCs" Margin="0,0,10,0"/>
+                            <Button x:Name="BtnUpscale" Style="{StaticResource SecondaryBtn}" Content="Upscale New" Margin="0,0,8,0"/>
+                            <Button x:Name="BtnRebuildHd" Style="{StaticResource SecondaryBtn}" Content="Rebuild All (Apply Levels)" Margin="0,0,8,0"/>
                             <Button x:Name="BtnOpenHd" Style="{StaticResource SecondaryBtn}" Content="Open HD Folder"/>
                         </StackPanel>
                     </StackPanel>
@@ -469,6 +471,37 @@ function Compare-SemVer($a, $b) {
                             <TextBlock Text="HD REMASTER TEXTURES &amp; SPRITES" Style="{StaticResource SectionHead}" Margin="0,14,0,6"/>
                             <CheckBox x:Name="ChkHdSet" Style="{StaticResource ModernCheck}" Content="Use HD Upscaled Textures &amp; Sprites (Uncheck for Original PS1)"/>
                             <CheckBox x:Name="ChkDumpSet" Style="{StaticResource ModernCheck}" Content="Dump New Textures &amp; NPC Sprites While Playing"/>
+
+                            <Grid Margin="0,8,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="38"/>
+                                    <RowDefinition Height="38"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Sprite &amp; NPC Upscale Level" Style="{StaticResource SettingLabel}"/>
+                                <ComboBox x:Name="CmbSpriteUpscale" Grid.Row="0" Grid.Column="1">
+                                    <ComboBoxItem Content="Original (Skip Sprites — Crisp 1997 Pixel Art)"/>
+                                    <ComboBoxItem Content="2x Crisp Pixel (Nearest-Neighbor, Zero Blur)"/>
+                                    <ComboBoxItem Content="2x Subtle AI (Clean Edges, Preserves Pixel Feel)"/>
+                                    <ComboBoxItem Content="3x Balanced AI (Smooth Anime)"/>
+                                    <ComboBoxItem Content="4x Crisp AI (High-Res Anime)"/>
+                                    <ComboBoxItem Content="4x Painterly AI (Maximum Smoothing)"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Background / Portrait Level" Style="{StaticResource SettingLabel}"/>
+                                <ComboBox x:Name="CmbBgUpscale" Grid.Row="1" Grid.Column="1">
+                                    <ComboBoxItem Content="Original (Skip Backgrounds)"/>
+                                    <ComboBoxItem Content="2x Subtle AI"/>
+                                    <ComboBoxItem Content="3x Balanced AI"/>
+                                    <ComboBoxItem Content="4x Crisp AI"/>
+                                    <ComboBoxItem Content="4x Painterly AI (Recommended)"/>
+                                </ComboBox>
+                            </Grid>
+                            <Button x:Name="BtnRebuildHdSet" Style="{StaticResource SecondaryBtn}" Content="Rebuild HD Pack Now with Selected Levels" HorizontalAlignment="Left" Margin="0,2,0,4"/>
                         </StackPanel>
 
                         <!-- SUB-PAGE 2: WIDESCREEN -->
@@ -666,6 +699,8 @@ $ChkVoice            = $win.FindName("ChkVoice")
 $ChkWide             = $win.FindName("ChkWide")
 $DumpCountTxt        = $win.FindName("DumpCountTxt")
 $BtnUpscale          = $win.FindName("BtnUpscale")
+$BtnRebuildHd        = $win.FindName("BtnRebuildHd")
+$BtnRebuildHdSet     = $win.FindName("BtnRebuildHdSet")
 $BtnOpenHd           = $win.FindName("BtnOpenHd")
 $BtnPlay             = $win.FindName("BtnPlay")
 $BtnUpdate           = $win.FindName("BtnUpdate")
@@ -703,6 +738,8 @@ $ChkPgxp             = $win.FindName("ChkPgxp")
 $ChkScanlines        = $win.FindName("ChkScanlines")
 $ChkHdSet            = $win.FindName("ChkHdSet")
 $ChkDumpSet          = $win.FindName("ChkDumpSet")
+$CmbSpriteUpscale    = $win.FindName("CmbSpriteUpscale")
+$CmbBgUpscale        = $win.FindName("CmbBgUpscale")
 
 # Widescreen controls
 $ChkWideSet          = $win.FindName("ChkWideSet")
@@ -863,11 +900,22 @@ function Load-AllSettings {
     $SldMasterVol.Value = $mVol
     $TxtMasterVol.Text  = "$mVol%"
 
-    # HD Textures
+    # HD Textures & Upscale Levels
     $hdOn   = To-Bool $tod["hd_textures.enabled"] $true
     $dumpOn = To-Bool $tod["hd_textures.dump_enabled"] $false
     $ChkHd.IsChecked      = $hdOn;   $ChkHdSet.IsChecked   = $hdOn
     $ChkDump.IsChecked    = $dumpOn; $ChkDumpSet.IsChecked = $dumpOn
+
+    $up = Read-TomlMap $HdUpscaleFile
+    $spModes = @("original", "pixel_2x", "ai_2x", "ai_3x", "ai_4x", "anime_4x")
+    $spVal   = if ($up.ContainsKey("hd_textures.sprite_upscale_mode")) { $up["hd_textures.sprite_upscale_mode"].ToLowerInvariant() } else { "ai_2x" }
+    $spIdx   = [Array]::IndexOf($spModes, $spVal); if ($spIdx -lt 0) { $spIdx = 2 }
+    $CmbSpriteUpscale.SelectedIndex = $spIdx
+
+    $bgModes = @("original", "ai_2x", "ai_3x", "ai_4x", "anime_4x")
+    $bgVal   = if ($up.ContainsKey("hd_textures.bg_upscale_mode")) { $up["hd_textures.bg_upscale_mode"].ToLowerInvariant() } else { "anime_4x" }
+    $bgIdx   = [Array]::IndexOf($bgModes, $bgVal); if ($bgIdx -lt 0) { $bgIdx = 4 }
+    $CmbBgUpscale.SelectedIndex = $bgIdx
 
     # Widescreen
     $wsOn = To-Bool $tod["widescreen.enabled"] $false
@@ -971,6 +1019,11 @@ function Save-AllSettings {
     Set-TomlKey $TodSettingsFile "hd_textures"  "enabled"                $(if ($ChkHdSet.IsChecked) { "true" } else { "false" })
     Set-TomlKey $TodSettingsFile "hd_textures"  "dump_enabled"           $(if ($ChkDumpSet.IsChecked) { "true" } else { "false" })
 
+    $spVals = @('"original"', '"pixel_2x"', '"ai_2x"', '"ai_3x"', '"ai_4x"', '"anime_4x"')
+    $bgVals = @('"original"', '"ai_2x"', '"ai_3x"', '"ai_4x"', '"anime_4x"')
+    Set-TomlKey $HdUpscaleFile "hd_textures" "sprite_upscale_mode" $spVals[[Math]::Max(0, $CmbSpriteUpscale.SelectedIndex)]
+    Set-TomlKey $HdUpscaleFile "hd_textures" "bg_upscale_mode"     $bgVals[[Math]::Max(0, $CmbBgUpscale.SelectedIndex)]
+
     $StatusTxt.Text = "Settings saved (synced with in-game F1 menu)."
 }
 
@@ -991,7 +1044,7 @@ $ChkWideSet.Add_Click({ $ChkWide.IsChecked     = $ChkWideSet.IsChecked; Save-All
 foreach ($chk in @($ChkFrameGen, $ChkDisplaySmooth, $ChkPgxp, $ChkScanlines, $ChkPropHud, $ChkBgmDuck, $ChkAutoAdv, $ChkAutoDash, $ChkRewind, $ChkAutoHeal, $ChkFpsHud, $ChkPauseMenu)) {
     $chk.Add_Click({ Save-AllSettings })
 }
-foreach ($cmb in @($CmbIntRes, $CmbDisplayMode, $CmbWinScale, $CmbVsync, $CmbSupersample, $CmbTexFilter, $CmbAA, $CmbDither, $CmbCrt, $CmbAspect, $CmbProj, $CmbEnc, $CmbExp, $CmbGald, $CmbLens)) {
+foreach ($cmb in @($CmbIntRes, $CmbDisplayMode, $CmbWinScale, $CmbVsync, $CmbSupersample, $CmbTexFilter, $CmbAA, $CmbDither, $CmbCrt, $CmbSpriteUpscale, $CmbBgUpscale, $CmbAspect, $CmbProj, $CmbEnc, $CmbExp, $CmbGald, $CmbLens)) {
     $cmb.Add_SelectionChanged({ Save-AllSettings })
 }
 
@@ -1055,20 +1108,31 @@ $BtnOpenHd.Add_Click({
     Start-Process explorer.exe (Split-Path -Parent $HdRepDir)
 })
 
-$BtnUpscale.Add_Click({
+function Invoke-HdUpscaler([bool]$rebuildAll) {
     if (-not (Test-Path $UpscaleBat)) {
         $StatusTxt.Text = "Upscaler script not found at hd_remaster/run_upscaler.ps1"
         return
     }
-    $StatusTxt.Text = "Running local GPU Batch Upscaler..."
-    $proc = Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$UpscaleBat`"" -PassThru -Wait
+    Save-AllSettings
+    $spModes = @("original", "pixel_2x", "ai_2x", "ai_3x", "ai_4x", "anime_4x")
+    $bgModes = @("original", "ai_2x", "ai_3x", "ai_4x", "anime_4x")
+    $spMode  = $spModes[[Math]::Max(0, $CmbSpriteUpscale.SelectedIndex)]
+    $bgMode  = $bgModes[[Math]::Max(0, $CmbBgUpscale.SelectedIndex)]
+    $argStr  = "-NoProfile -ExecutionPolicy Bypass -File `"$UpscaleBat`" -SpriteMode $spMode -BgMode $bgMode"
+    if ($rebuildAll) { $argStr += " -Force" }
+    $StatusTxt.Text = if ($rebuildAll) { "Rebuilding HD pack (Sprites: $spMode, BGs: $bgMode)..." } else { "Upscaling new textures (Sprites: $spMode, BGs: $bgMode)..." }
+    $proc = Start-Process powershell.exe -ArgumentList $argStr -PassThru -Wait
     Refresh-Badges
     if ($proc.ExitCode -eq 0) {
-        $StatusTxt.Text = "Batch upscaling complete! HD replacements updated."
+        $StatusTxt.Text = "HD upscaling complete! (Sprites: $spMode | Backgrounds: $bgMode)"
     } else {
         $StatusTxt.Text = "Batch upscaler exited with code $($proc.ExitCode)."
     }
-})
+}
+
+$BtnUpscale.Add_Click({      Invoke-HdUpscaler $false })
+$BtnRebuildHd.Add_Click({    Invoke-HdUpscaler $true })
+$BtnRebuildHdSet.Add_Click({ Invoke-HdUpscaler $true })
 
 # -------------------- Graphical GitHub Releases Updater with Live Progress Bar --------------------
 $script:PendingRelease = $null
@@ -1116,14 +1180,14 @@ $BtnUpdate.Add_Click({
     }
 
     # Download with live progress bar via WebClient.DownloadFileAsync
-    $script:DlInfo    = $script:PendingRelease
-    $script:DlTmpDir  = Join-Path ([IO.Path]::GetTempPath()) ("todreborn_dl_" + [guid]::NewGuid().ToString("N"))
-    New-Item -ItemType Directory -Path $script:DlTmpDir -Force | Out-Null
-    $script:DlZipDest = Join-Path $script:DlTmpDir $script:DlInfo.Zip.name
+    $info = $script:PendingRelease
+    $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("todreborn_dl_" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+    $zipDest = Join-Path $tmpDir $info.Zip.name
 
     $UpdateProgress.IsIndeterminate = $false
     $UpdateProgress.Value = 0
-    $StatusTxt.Text = "Downloading $($script:DlInfo.Zip.name)..."
+    $StatusTxt.Text = "Downloading $($info.Zip.name)..."
     $BtnPlay.IsEnabled = $false
 
     $wc = New-Object System.Net.WebClient
@@ -1132,25 +1196,19 @@ $BtnUpdate.Add_Click({
 
     $wc.Add_DownloadProgressChanged({
         param($s, $e)
-        $script:DlPct    = $e.ProgressPercentage
-        $script:DlMbRecv = [math]::Round($e.BytesReceived / 1MB, 1)
-        $script:DlMbTot  = [math]::Round($e.TotalBytesToReceive / 1MB, 1)
         $win.Dispatcher.Invoke([Action]{
-            $UpdateProgress.Value = $script:DlPct
-            $ProgressPctTxt.Text = "$($script:DlPct)% ($($script:DlMbRecv) / $($script:DlMbTot) MB)"
+            $UpdateProgress.Value = $e.ProgressPercentage
+            $mbRecv = [math]::Round($e.BytesReceived / 1MB, 1)
+            $mbTot  = [math]::Round($e.TotalBytesToReceive / 1MB, 1)
+            $ProgressPctTxt.Text = "$($e.ProgressPercentage)% ($mbRecv / $mbTot MB)"
         })
     })
 
     $wc.Add_DownloadFileCompleted({
         param($s, $e)
-        $script:DlErr = $e.Error
         $win.Dispatcher.Invoke([Action]{
             try {
-                if ($script:DlErr) { throw $script:DlErr }
-                $info    = $script:DlInfo
-                $tmpDir  = $script:DlTmpDir
-                $zipDest = $script:DlZipDest
-
+                if ($e.Error) { throw $e.Error }
                 $StatusTxt.Text = "Verifying SHA-256 checksum..."
                 $win.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Background)
 
@@ -1163,7 +1221,6 @@ $BtnUpdate.Add_Click({
                 }
 
                 $StatusTxt.Text = "Installing update (preserving saves, BIOS, disc, voice pack)..."
-                $win.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Background)
                 $stage = Join-Path $tmpDir "extracted"
                 [IO.Compression.ZipFile]::ExtractToDirectory($zipDest, $stage)
                 $preserve = @("disc", "bios", "saves", "tod_settings.toml", "tod_voice.log", ".env")
@@ -1195,14 +1252,12 @@ $BtnUpdate.Add_Click({
             } finally {
                 $BtnUpdate.IsEnabled = $true
                 $BtnPlay.IsEnabled = $true
-                if ($script:DlTmpDir -and (Test-Path $script:DlTmpDir)) {
-                    Remove-Item $script:DlTmpDir -Recurse -Force -ErrorAction SilentlyContinue
-                }
+                if (Test-Path $tmpDir) { Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
             }
         })
     })
 
-    $wc.DownloadFileAsync([Uri]$script:DlInfo.Zip.browser_download_url, $script:DlZipDest)
+    $wc.DownloadFileAsync([Uri]$info.Zip.browser_download_url, $zipDest)
 })
 
 $win.ShowDialog() | Out-Null
