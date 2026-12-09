@@ -48,6 +48,10 @@ typedef struct TodModSettings {
     /* Display & menu behavior */
     int show_fps_hud;             /* 0/1: show sleek FPS/ms/Res HUD pill in-game */
     int pause_in_menu;            /* 1 = pause guest CPU/audio while F1 window is open */
+
+    /* HD Remaster textures & sprites */
+    int hd_textures_enabled;      /* 1 = use HD replacements, 0 = original PS1 textures */
+    int hd_texture_dump;          /* 1 = dump unseen textures/sprites while playing */
 } TodModSettings;
 
 /* Thread-safe snapshot of the current Tales of Destiny F1 settings. */

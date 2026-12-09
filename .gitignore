@@ -28,6 +28,7 @@ recomp-ui/
 # Voice pack synthesized audio, caches, & secrets (NEVER commit API keys!)
 voice_pack/build/
 voice_pack/tools/
+hd_remaster/tools/
 *.wav
 *.mp3
 *.ogg
