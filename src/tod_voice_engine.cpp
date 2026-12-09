@@ -152,7 +152,13 @@ bool try_extract_guest_dialogue(const uint8_t* ram, uint32_t ram_mask, uint32_t 
     const uint32_t phys = vaddr & 0x1FFFFFFFu;
     if (phys >= g_psx_ram_size || phys < 0x10000u) return false;
 
-    const uint32_t off = phys & ram_mask;
+    uint32_t off = phys & ram_mask;
+    /* A brand-new NUL-terminated string may start with a leading 0x0C clear-box
+     * code (e.g. "\x00\x0C\x01\x01\n\"Well, ummmm...\""). Skip 0x0C ONLY when
+     * preceded by 0x00 so we never peek past an end-of-page 0x0C button-wait. */
+    if (ram[off] == 0x0C && ram[(off - 1u) & ram_mask] == 0x00) {
+        off = (off + 1u) & ram_mask;
+    }
     const uint8_t b0 = ram[off];
     /* Ultra-fast reject: must start with 0x01 (party token), '"', or ASCII letter */
     if (!(b0 == 0x01 || b0 == '"' || (b0 >= 'A' && b0 <= 'Z') || (b0 >= 'a' && b0 <= 'z'))) {
