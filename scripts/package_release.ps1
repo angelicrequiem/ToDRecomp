@@ -33,7 +33,7 @@ try {
         $src = Join-Path $BuildDir $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
     }
-    foreach ($f in @("VERSION", "updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat", "Launch_Tales_of_Destiny.bat")) {
+    foreach ($f in @("VERSION", "updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat")) {
         $src = Join-Path $Root $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
     }
