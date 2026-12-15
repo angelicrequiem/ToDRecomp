@@ -400,6 +400,21 @@ function Compare-SemVer($a, $b) {
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
+                                    <RowDefinition Height="38"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Graphics Renderer" Style="{StaticResource SettingLabel}"/>
+                                <ComboBox x:Name="CmbRenderer" Grid.Row="0" Grid.Column="1">
+                                    <ComboBoxItem Content="OpenGL (Recommended — Full F1 Overlay)"/>
+                                    <ComboBoxItem Content="Vulkan (High Performance)"/>
+                                    <ComboBoxItem Content="Software (Reference)"/>
+                                </ComboBox>
+                            </Grid>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
                                     <RowDefinition Height="38"/><RowDefinition Height="38"/><RowDefinition Height="38"/>
                                     <RowDefinition Height="38"/><RowDefinition Height="38"/><RowDefinition Height="38"/>
                                     <RowDefinition Height="38"/><RowDefinition Height="38"/><RowDefinition Height="38"/>
@@ -723,6 +738,7 @@ $BtnResetDefaults    = $win.FindName("BtnResetDefaults")
 $BtnPlayFromSettings = $win.FindName("BtnPlayFromSettings")
 
 # Graphics & HD controls
+$CmbRenderer         = $win.FindName("CmbRenderer")
 $CmbIntRes           = $win.FindName("CmbIntRes")
 $CmbDisplayMode      = $win.FindName("CmbDisplayMode")
 $CmbWinScale         = $win.FindName("CmbWinScale")
@@ -852,6 +868,11 @@ function Load-AllSettings {
     $eng = Read-TomlMap $EngSettingsFile
 
     # Engine [video] & [audio]
+    $rendList = @("opengl", "vulkan", "software")
+    $rendVal  = if ($eng.ContainsKey("video.renderer")) { $eng["video.renderer"].ToLowerInvariant() } else { "opengl" }
+    $rendIdx  = [Array]::IndexOf($rendList, $rendVal); if ($rendIdx -lt 0) { $rendIdx = 0 }
+    $CmbRenderer.SelectedIndex = $rendIdx
+
     $resList = @("1x", "2x", "3x", "4x", "5x", "6x", "8x")
     $resVal = if ($eng.ContainsKey("video.internal_resolution")) { $eng["video.internal_resolution"].ToLowerInvariant() } else { "4x" }
     $resIdx = [Array]::IndexOf($resList, $resVal); if ($resIdx -lt 0) { $resIdx = 3 }
@@ -966,6 +987,7 @@ function Save-AllSettings {
     if ($script:LoadingUI) { return }
 
     # 1. Save engine settings.toml
+    $rendVals = @('"opengl"', '"vulkan"', '"software"')
     $resVals = @('"1x"', '"2x"', '"3x"', '"4x"', '"5x"', '"6x"', '"8x"')
     $winVals = @("320", "640", "960", "1280")
     $vsVals  = @('"off"', '"on"', '"adaptive"', '"vrr"')
@@ -975,6 +997,7 @@ function Save-AllSettings {
     $dtVals  = @('"off"', '"on"', '"fine"')
     $crtVals = @('"raw"', '"crt"', '"composite"', '"trinitron"')
 
+    Set-TomlKey $EngSettingsFile "video" "renderer"            $rendVals[[Math]::Max(0, $CmbRenderer.SelectedIndex)]
     Set-TomlKey $EngSettingsFile "video" "internal_resolution" $resVals[[Math]::Max(0, $CmbIntRes.SelectedIndex)]
     Set-TomlKey $EngSettingsFile "video" "fullscreen"          ([string][Math]::Max(0, $CmbDisplayMode.SelectedIndex))
     Set-TomlKey $EngSettingsFile "video" "window_width"        $winVals[[Math]::Max(0, $CmbWinScale.SelectedIndex)]
@@ -1044,7 +1067,7 @@ $ChkWideSet.Add_Click({ $ChkWide.IsChecked     = $ChkWideSet.IsChecked; Save-All
 foreach ($chk in @($ChkFrameGen, $ChkDisplaySmooth, $ChkPgxp, $ChkScanlines, $ChkPropHud, $ChkBgmDuck, $ChkAutoAdv, $ChkAutoDash, $ChkRewind, $ChkAutoHeal, $ChkFpsHud, $ChkPauseMenu)) {
     $chk.Add_Click({ Save-AllSettings })
 }
-foreach ($cmb in @($CmbIntRes, $CmbDisplayMode, $CmbWinScale, $CmbVsync, $CmbSupersample, $CmbTexFilter, $CmbAA, $CmbDither, $CmbCrt, $CmbSpriteUpscale, $CmbBgUpscale, $CmbAspect, $CmbProj, $CmbEnc, $CmbExp, $CmbGald, $CmbLens)) {
+foreach ($cmb in @($CmbRenderer, $CmbIntRes, $CmbDisplayMode, $CmbWinScale, $CmbVsync, $CmbSupersample, $CmbTexFilter, $CmbAA, $CmbDither, $CmbCrt, $CmbSpriteUpscale, $CmbBgUpscale, $CmbAspect, $CmbProj, $CmbEnc, $CmbExp, $CmbGald, $CmbLens)) {
     $cmb.Add_SelectionChanged({ Save-AllSettings })
 }
 

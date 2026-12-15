@@ -166,6 +166,7 @@ PsxHostVideoSettings g_pending_video_next{};
 std::atomic<bool> g_pending_apply{false};
 std::atomic<bool> g_pending_save{false};
 std::atomic<bool> g_pending_close{false};
+std::atomic<bool> g_pending_quit{false};
 std::atomic<bool> g_pending_pause_sync{false};
 std::atomic<bool> g_pending_relaunch{false};
 std::atomic<bool> g_pending_gfx_refresh{false};
@@ -448,6 +449,13 @@ void set_open_main_thread(bool open) {
 }
 
 void flush_pending_main_thread() {
+    if (g_pending_quit.exchange(false)) {
+        set_open_main_thread(false);
+        if (g_host && g_host->request_exit) {
+            g_host->request_exit(PSX_MENU_EXIT_QUIT);
+        }
+        return;
+    }
     if (g_pending_relaunch.exchange(false)) {
         set_open_main_thread(false);
         if (g_host && g_host->request_exit) {
@@ -1651,6 +1659,14 @@ void tod_draw(void* /*ctx*/, int w, int h) {
             } else {
                 ImGui::TextDisabled("All changes save automatically to tod_settings.toml");
             }
+            ImGui::SameLine(modal_w - 252.0f);
+            ImGui::PushStyleColor(ImGuiCol_Button,        ImVec4(0.58f, 0.16f, 0.18f, 1.00f));
+            ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.74f, 0.22f, 0.24f, 1.00f));
+            ImGui::PushStyleColor(ImGuiCol_ButtonActive,  ImVec4(0.46f, 0.12f, 0.14f, 1.00f));
+            if (ImGui::Button("Quit Game", ImVec2(110.0f, 28.0f))) {
+                g_pending_quit.store(true);
+            }
+            ImGui::PopStyleColor(3);
             ImGui::SameLine(modal_w - 134.0f);
             if (ImGui::Button("Close (F1)", ImVec2(116.0f, 28.0f))) {
                 keep_open = false;
