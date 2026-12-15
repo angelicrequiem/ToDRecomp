@@ -704,14 +704,20 @@ namespace TalesOfDestinyRebornSetup
                     ExtractZipWithProgress(tempOstZip, ostDest);
                 }
 
-                // Optional retail BIOS
+                // Optional retail BIOS -> copy to bios\SCPH1001.BIN and configure settings.toml
+                string configuredBiosRel = null;
                 if (!string.IsNullOrEmpty(biosPath) && File.Exists(biosPath))
                 {
                     UpdateUi("Copying PlayStation 1 BIOS...", biosPath, 95, false);
-                    File.Copy(biosPath, Path.Combine(installDir, "SCPH1001.BIN"), true);
+                    string biosDir = Path.Combine(installDir, "bios");
+                    Directory.CreateDirectory(biosDir);
+                    string biosName = Path.GetFileName(biosPath);
+                    File.Copy(biosPath, Path.Combine(biosDir, biosName), true);
+                    configuredBiosRel = "bios/" + biosName;
                 }
 
-                // Optional retail Disc Image + update game.toml path
+                // Optional retail Disc Image + update game.toml & settings.toml path
+                string configuredDiscRel = null;
                 if (!string.IsNullOrEmpty(discPath) && File.Exists(discPath))
                 {
                     UpdateUi("Copying Tales of Destiny disc image...", discPath, 96, false);
@@ -736,8 +742,11 @@ namespace TalesOfDestinyRebornSetup
                         }
                     }
 
-                    UpdateGameTomlDisc(installDir, "disc/" + copiedDiscName);
+                    configuredDiscRel = "disc/" + copiedDiscName;
+                    UpdateGameTomlDisc(installDir, configuredDiscRel);
                 }
+
+                WriteInstalledSettingsToml(installDir, configuredBiosRel, configuredDiscRel);
 
                 // Create Uninstaller script + register in Windows Add/Remove Programs
                 UpdateUi("Creating uninstaller & shortcuts...", installDir, 98, false);
@@ -841,6 +850,37 @@ namespace TalesOfDestinyRebornSetup
                 string escaped = relativeDiscPath.Replace("\\", "/");
                 string updated = Regex.Replace(txt, "(?m)^disc\\s*=\\s*\"[^\"]*\"", "disc = \"" + escaped + "\"");
                 File.WriteAllText(tomlPath, updated, Encoding.UTF8);
+            }
+            catch { }
+        }
+
+        private void WriteInstalledSettingsToml(string installDir, string biosRelPath, string discRelPath)
+        {
+            try
+            {
+                string settingsPath = Path.Combine(installDir, "settings.toml");
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("settings_format = 2");
+                sb.AppendLine("");
+                if (!string.IsNullOrEmpty(biosRelPath))
+                {
+                    sb.AppendLine("[bios]");
+                    sb.AppendLine("path = \"" + biosRelPath.Replace("\\", "/") + "\"");
+                    sb.AppendLine("");
+                }
+                if (!string.IsNullOrEmpty(discRelPath))
+                {
+                    sb.AppendLine("[disc]");
+                    sb.AppendLine("path = \"" + discRelPath.Replace("\\", "/") + "\"");
+                    sb.AppendLine("");
+                }
+                sb.AppendLine("[memcard]");
+                sb.AppendLine("dir     = \"saves\"");
+                sb.AppendLine("card1   = \"saves/card1.mcd\"");
+                sb.AppendLine("card2   = \"saves/card2.mcd\"");
+                sb.AppendLine("enable1 = true");
+                sb.AppendLine("enable2 = true");
+                File.WriteAllText(settingsPath, sb.ToString(), Encoding.UTF8);
             }
             catch { }
         }
