@@ -268,13 +268,14 @@ def _parse_dialogue_pages(dec: bytes, map_idx: int, sub_idx: int) -> list[dict[s
             if not quote_m:
                 continue
             quoted_inner = quote_m.group(1)
-            if not re.search(r"[A-Za-z]{2,}", quoted_inner):
+            is_grawlix = bool(re.search(r"[*#$%@]{3,}", quoted_inner))
+            if not is_grawlix and not re.search(r"[A-Za-z]{2,}", quoted_inner):
                 continue
 
             speaker = last_speaker
             body = decoded
-            # Strip any leading binary table prefix before a valid Speaker\n"..." header
-            prefix_m = re.search(r"([A-Za-z][A-Za-z0-9 .'\-]{1,26})\n(\".*)", decoded, re.DOTALL)
+            # Strip any leading binary table prefix before a valid Speaker\n"..." or ????\n"..." header
+            prefix_m = re.search(r"(\?{3,6}|[A-Za-z][A-Za-z0-9 .'\-]{1,26})\n(\".*)", decoded, re.DOTALL)
             if prefix_m:
                 cand = prefix_m.group(1).strip()
                 if '"' not in cand and not re.search(r"[@#$%^&*{}<>]", cand):
@@ -287,9 +288,12 @@ def _parse_dialogue_pages(dec: bytes, map_idx: int, sub_idx: int) -> list[dict[s
                 body = quote_m.group(0)
 
             tts_text = clean_for_tts(body)
-            # Must contain real alphabetic words and reject binary-table noise symbols (allow % for percentages like "120%")
+            # Must contain real alphabetic words or intentional grawlix (*#$%@); reject binary-table noise symbols
             words = re.findall(r"[A-Za-z]{2,}", tts_text)
-            if len(tts_text) < 2 or not words or re.search(r"[@#$^*{}`<>]", tts_text):
+            has_grawlix = bool(re.search(r"[*#$%@]{3,}", tts_text))
+            if len(tts_text) < 2 or (not words and not has_grawlix) or re.search(r"[\^{}`<>]", tts_text):
+                continue
+            if not has_grawlix and re.search(r"[@#$*]", tts_text):
                 continue
 
             last_speaker = speaker
