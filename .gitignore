@@ -29,6 +29,12 @@ recomp-ui/
 voice_pack/build/
 voice_pack/tools/
 hd_remaster/tools/
+ost_remaster/tools/
+ost_remaster/midi/
+ost_remaster/backups/
+ost_remaster/custom/
+*.sf2
+*.mid
 *.wav
 *.mp3
 *.ogg

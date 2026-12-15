@@ -17,6 +17,7 @@
  */
 
 #include "tod_f1_settings.h"
+#include "tod_ost_engine.h"
 #include "tod_qol.h"
 #include "tod_sweeper.h"
 #include "tod_voice_engine.h"
@@ -129,6 +130,8 @@ TodModSettings make_defaults() {
     s.pause_in_menu = 1;
     s.hd_textures_enabled = 1;
     s.hd_texture_dump = 0;
+    s.ost_remastered_enabled = 1;
+    s.ost_volume_pct = 85;
     return s;
 }
 
@@ -239,6 +242,9 @@ void load_settings_file_locked() {
         } else if (section == "hd_textures") {
             if (key == "enabled") g_cfg.hd_textures_enabled = parse_bool_val(val) ? 1 : 0;
             else if (key == "dump_enabled") g_cfg.hd_texture_dump = parse_bool_val(val) ? 1 : 0;
+        } else if (section == "ost_remastered") {
+            if (key == "enabled") g_cfg.ost_remastered_enabled = parse_bool_val(val) ? 1 : 0;
+            else if (key == "volume_pct") g_cfg.ost_volume_pct = std::clamp(std::atoi(val.c_str()), 0, 100);
         }
     }
 }
@@ -275,7 +281,10 @@ void save_settings_file(const TodModSettings& s) {
     f << "show_fps_hud = " << (s.show_fps_hud ? "true" : "false") << "\n\n";
     f << "[hd_textures]\n";
     f << "enabled = " << (s.hd_textures_enabled ? "true" : "false") << "\n";
-    f << "dump_enabled = " << (s.hd_texture_dump ? "true" : "false") << "\n";
+    f << "dump_enabled = " << (s.hd_texture_dump ? "true" : "false") << "\n\n";
+    f << "[ost_remastered]\n";
+    f << "enabled = " << (s.ost_remastered_enabled ? "true" : "false") << "\n";
+    f << "volume_pct = " << s.ost_volume_pct << "\n";
 }
 
 int res_scale_to_idx(int scale) {
@@ -334,6 +343,8 @@ void push_voice_from_settings(const TodModSettings& s) {
     tod_voice_set_delay_ms(s.voice_delay_ms);
     tod_voice_set_auto_advance(s.auto_advance_text, s.auto_advance_delay_ms);
     tod_voice_set_bgm_duck(s.bgm_duck_enabled, s.bgm_duck_pct);
+    tod_ost_configure(s.ost_remastered_enabled, s.ost_volume_pct,
+                      s.bgm_duck_enabled ? s.bgm_duck_pct : 0);
 }
 
 /* Main thread only: read current graphics & session state from PsxMenuHost. */
@@ -856,6 +867,7 @@ int tod_is_open(void* /*ctx*/) {
         tod_voice_poll_live();
         tod_qol_tick();
         tod_sweeper_tick();
+        tod_ost_tick();
     }
     if (open_now) return 1;
     if (g_child_attached && g_child && g_child->is_open) {
@@ -1398,7 +1410,40 @@ void tod_draw(void* /*ctx*/, int w, int h) {
                     queue_session(PSX_MENU_SESSION_VOLUME, gfx_copy.master_volume);
                 }
 
-                ImGui::Spacing();
+                DrawSubHeader("Remastered Symphonic Rock OST (Live)");
+                {
+                    TodOstStatus ost_st{};
+                    tod_ost_get_status(&ost_st);
+                    if (g_font_small) ImGui::PushFont(g_font_small);
+                    ImGui::TextColored(ost_st.playing ? ImVec4(0.38f, 0.90f, 0.58f, 1.0f)
+                                                      : ImVec4(0.68f, 0.74f, 0.84f, 1.0f),
+                                       "OST Pack: %d / %d tracks ready  |  %s",
+                                       ost_st.loaded_tracks, ost_st.indexed_tracks, ost_st.status_text);
+                    if (g_font_small) ImGui::PopFont();
+
+                    bool ost_on = cfg_copy.ost_remastered_enabled != 0;
+                    if (DrawToggleSwitch("Use Remastered Symphonic Rock OST", &ost_on,
+                                         "Toggle live between Orchestral/Rock Remastered OST and Original 1997 PS1 BGM")) {
+                        cfg_copy.ost_remastered_enabled = ost_on ? 1 : 0;
+                        tod_ost_configure(cfg_copy.ost_remastered_enabled, cfg_copy.ost_volume_pct,
+                                          cfg_copy.bgm_duck_enabled ? cfg_copy.bgm_duck_pct : 0);
+                        changed_any = true;
+                    }
+                    ImGui::BeginDisabled(!ost_on);
+                    if (ImGui::SliderInt("Remastered OST Volume", &cfg_copy.ost_volume_pct, 0, 100, "%d%%")) {
+                        tod_ost_configure(cfg_copy.ost_remastered_enabled, cfg_copy.ost_volume_pct,
+                                          cfg_copy.bgm_duck_enabled ? cfg_copy.bgm_duck_pct : 0);
+                        changed_any = true;
+                    }
+                    ImGui::EndDisabled();
+                    if (ImGui::SmallButton("Reload OST Pack")) {
+                        tod_ost_init();
+                        g_status_msg = "Reloaded Remastered OST index.";
+                        g_status_timer = 2.0;
+                    }
+                }
+
+                DrawSubHeader("English Voice Acting");
                 bool va_on = cfg_copy.voice_acting_enabled != 0;
                 if (DrawToggleSwitch("Enable English Voice Acting", &va_on, "12,745 full-game clips across 80 custom voices")) {
                     cfg_copy.voice_acting_enabled = va_on ? 1 : 0;

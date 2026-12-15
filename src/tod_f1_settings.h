@@ -52,6 +52,10 @@ typedef struct TodModSettings {
     /* HD Remaster textures & sprites */
     int hd_textures_enabled;      /* 1 = use HD replacements, 0 = original PS1 textures */
     int hd_texture_dump;          /* 1 = dump unseen textures/sprites while playing */
+
+    /* Remastered Symphonic Rock OST */
+    int ost_remastered_enabled;   /* 1 = Remastered OST, 0 = Original 1997 PS1 OST */
+    int ost_volume_pct;           /* 0..100 */
 } TodModSettings;
 
 /* Thread-safe snapshot of the current Tales of Destiny F1 settings. */

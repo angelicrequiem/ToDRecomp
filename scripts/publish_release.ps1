@@ -34,20 +34,8 @@ if (-not (Test-Path $ShaPath)) { throw "Checksum file not found: $ShaPath. Run s
 function Get-GitHubToken {
     if ($env:GH_TOKEN)     { return $env:GH_TOKEN.Trim() }
     if ($env:GITHUB_TOKEN) { return $env:GITHUB_TOKEN.Trim() }
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = "git"
-    $psi.Arguments = "credential fill"
-    $psi.RedirectStandardInput  = $true
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError  = $true
-    $psi.UseShellExecute = $false
-    $psi.CreateNoWindow  = $true
-    $p = [System.Diagnostics.Process]::Start($psi)
-    $p.StandardInput.Write("protocol=https`nhost=github.com`n`n")
-    $p.StandardInput.Close()
-    $out = $p.StandardOutput.ReadToEnd()
-    $p.WaitForExit()
-    foreach ($line in ($out -split "`r?`n")) {
+    $out = @("protocol=https", "host=github.com", "") | & git -C $Root credential fill 2>$null
+    foreach ($line in $out) {
         if ($line -match '^password=(.+)$') {
             return $Matches[1].Trim()
         }
