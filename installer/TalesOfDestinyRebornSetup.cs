@@ -93,12 +93,12 @@ namespace TalesOfDestinyRebornSetup
             }
         }
 
-        private void SaveEmbeddedCover(string destPath)
+        private void SaveEmbeddedResource(string resourceName, string destPath)
         {
             try
             {
                 Assembly asm = Assembly.GetExecutingAssembly();
-                using (Stream s = asm.GetManifestResourceStream("cover.png"))
+                using (Stream s = asm.GetManifestResourceStream(resourceName))
                 {
                     if (s == null) return;
                     Directory.CreateDirectory(Path.GetDirectoryName(destPath));
@@ -669,8 +669,10 @@ namespace TalesOfDestinyRebornSetup
 
                 if (_cancelRequested) throw new OperationCanceledException();
 
-                // Ensure Launcher has cover art and standalone BuildDir detection
-                SaveEmbeddedCover(Path.Combine(installDir, "assets", "boxart.png"));
+                // Ensure Launcher has cover art, OpenBIOS fallback, and standalone BuildDir detection
+                SaveEmbeddedResource("cover.png", Path.Combine(installDir, "assets", "boxart.png"));
+                SaveEmbeddedResource("openbios.bin", Path.Combine(installDir, "bios", "openbios.bin"));
+                SaveEmbeddedResource("OpenBIOS.LICENSE", Path.Combine(installDir, "bios", "OpenBIOS.LICENSE"));
                 PatchInstalledLauncher(installDir);
 
                 // Optional English Voice Pack (supports 1 or multi-part zips)

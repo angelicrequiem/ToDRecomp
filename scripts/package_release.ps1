@@ -33,6 +33,13 @@ try {
         $src = Join-Path $BuildDir $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
     }
+    $OpenBios = Join-Path $BuildDir "bios\openbios.bin"
+    if (Test-Path $OpenBios) {
+        New-Item -ItemType Directory -Path (Join-Path $Stage "bios") -Force | Out-Null
+        Copy-Item $OpenBios -Destination (Join-Path $Stage "bios\openbios.bin") -Force
+        $OpenBiosLic = Join-Path $BuildDir "bios\OpenBIOS.LICENSE"
+        if (Test-Path $OpenBiosLic) { Copy-Item $OpenBiosLic -Destination (Join-Path $Stage "bios\OpenBIOS.LICENSE") -Force }
+    }
     foreach ($f in @("VERSION", "updater.ps1", "Launch_Tales_of_Destiny_Reborn.bat")) {
         $src = Join-Path $Root $f
         if (Test-Path $src) { Copy-Item $src -Destination $Stage -Force }
