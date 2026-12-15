@@ -34,12 +34,9 @@ if (-not (Test-Path $ShaPath)) { throw "Checksum file not found: $ShaPath. Run s
 function Get-GitHubToken {
     if ($env:GH_TOKEN)     { return $env:GH_TOKEN.Trim() }
     if ($env:GITHUB_TOKEN) { return $env:GITHUB_TOKEN.Trim() }
-    $out = @("protocol=https", "host=github.com", "") | & git -C $Root credential fill 2>$null
-    foreach ($line in $out) {
-        if ($line -match '^password=(.+)$') {
-            return $Matches[1].Trim()
-        }
-    }
+    $py = "import subprocess; p=subprocess.run(['git','credential','fill'], input=b'protocol=https\nhost=github.com\n\n', capture_output=True); print('\n'.join(l.split('=',1)[1] for l in p.stdout.decode('utf-8','replace').splitlines() if l.startswith('password=')))"
+    $tok = (& python -c $py 2>$null)
+    if ($tok) { return ($tok -join "").Trim() }
     return $null
 }
 
@@ -87,13 +84,11 @@ function Upload-ReleaseAsset([string]$filePath, [string]$contentType) {
     $sizeMb = [math]::Round((Get-Item $filePath).Length / 1MB, 2)
     Write-Host "  Uploading $name ($sizeMb MB)..." -ForegroundColor Cyan
     $upUri = "${uploadBase}?name=$([Uri]::EscapeDataString($name))"
-    $upHeaders = @{
-        "Authorization" = "Bearer $token"
-        "Accept"        = "application/vnd.github+json"
-        "User-Agent"    = "ToDReborn-ReleasePublisher/1.0"
-        "X-GitHub-Api-Version" = "2022-11-28"
+    $curlOut = & curl.exe -sS --fail-with-body -X POST -H "Authorization: Bearer $token" -H "Accept: application/vnd.github+json" -H "User-Agent: ToDReborn-ReleasePublisher/1.0" -H "X-GitHub-Api-Version: 2022-11-28" -H "Content-Type: $contentType" -T $filePath $upUri
+    if ($LASTEXITCODE -ne 0) {
+        throw "curl upload failed for $name (exit $LASTEXITCODE): $curlOut"
     }
-    $res = Invoke-RestMethod -Uri $upUri -Headers $upHeaders -Method Post -InFile $filePath -ContentType $contentType -TimeoutSec 600
+    $res = $curlOut | ConvertFrom-Json
     Write-Host "  Uploaded OK: $($res.browser_download_url)" -ForegroundColor Green
 }
 
