@@ -8,7 +8,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Root            = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$BuildDir        = Join-Path $Root "build-release"
+$BuildDir        = if (Test-Path (Join-Path $Root "Tales_of_Destiny_Reborn.exe")) { $Root } else { Join-Path $Root "build-release" }
 $ExePath         = Join-Path $BuildDir "Tales_of_Destiny_Reborn.exe"
 if (-not (Test-Path $ExePath)) { $ExePath = Join-Path $BuildDir "Tales_of_Destiny_Reborn_HD.exe" }
 if (-not (Test-Path $ExePath)) { $ExePath = Join-Path $BuildDir "Tales_of_Destiny_Recompiled.exe" }

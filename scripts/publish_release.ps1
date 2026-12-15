@@ -10,7 +10,8 @@ param(
     [string]$Repo = "angelicrequiem/ToDRecomp",
     [string]$Tag = "",
     [string]$Title = "",
-    [string]$Notes = ""
+    [string]$Notes = "",
+    [switch]$SkipMainZip
 )
 
 $ErrorActionPreference = "Stop"
@@ -92,8 +93,22 @@ function Upload-ReleaseAsset([string]$filePath, [string]$contentType) {
     Write-Host "  Uploaded OK: $($res.browser_download_url)" -ForegroundColor Green
 }
 
-Upload-ReleaseAsset $ZipPath "application/zip"
-Upload-ReleaseAsset $ShaPath "text/plain"
+if (-not $SkipMainZip) {
+    Upload-ReleaseAsset $ZipPath "application/zip"
+    Upload-ReleaseAsset $ShaPath "text/plain"
+}
+
+foreach ($extra in @(
+    @{ Name = "Tales_of_Destiny_Reborn_Setup.exe";   Type = "application/octet-stream" },
+    @{ Name = "ToDReborn-VoicePack-EN-Part1.zip";    Type = "application/zip" },
+    @{ Name = "ToDReborn-VoicePack-EN-Part2.zip";    Type = "application/zip" },
+    @{ Name = "ToDReborn-RemasteredOST.zip";         Type = "application/zip" }
+)) {
+    $ep = Join-Path $DistDir $extra.Name
+    if (Test-Path $ep) {
+        Upload-ReleaseAsset $ep $extra.Type
+    }
+}
 
 Write-Host ""
 Write-Host "GitHub Release $Tag is LIVE: $($release.html_url)" -ForegroundColor Green
