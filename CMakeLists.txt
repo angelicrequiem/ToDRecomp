@@ -47,6 +47,7 @@ psxrecomp_add_game_runtime(psx-runtime
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tod_f1_settings.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tod_voice_engine.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tod_qol.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/tod_sweeper.cpp"
 )
 
 target_include_directories(psx-runtime PRIVATE

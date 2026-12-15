@@ -18,6 +18,7 @@
 
 #include "tod_f1_settings.h"
 #include "tod_qol.h"
+#include "tod_sweeper.h"
 #include "tod_voice_engine.h"
 
 #include "gpu_hd_textures.h"
@@ -854,6 +855,7 @@ int tod_is_open(void* /*ctx*/) {
     if (!open_now) {
         tod_voice_poll_live();
         tod_qol_tick();
+        tod_sweeper_tick();
     }
     if (open_now) return 1;
     if (g_child_attached && g_child && g_child->is_open) {
@@ -903,7 +905,10 @@ void tod_draw(void* /*ctx*/, int w, int h) {
     g_ms_smooth = g_ms_smooth * 0.90f + (dt * 1000.0f) * 0.10f;
     g_fps_smooth = (g_ms_smooth > 0.1f) ? (1000.0f / g_ms_smooth) : 60.0f;
 
-    if (!open_now && !show_hud) {
+    TodSweeperStatus sw_stat{};
+    tod_sweeper_get_status(&sw_stat);
+
+    if (!open_now && !show_hud && !sw_stat.active) {
         if (g_child_attached && g_child && g_child->draw) {
             g_child->draw(g_child->ctx, w, h);
         }
@@ -981,6 +986,32 @@ void tod_draw(void* /*ctx*/, int w, int h) {
         ImGui::PopStyleVar(2);
     }
 
+    /* ==================== IN-GAME TEXTURE SWEEPER PROGRESS PILL ==================== */
+    if (sw_stat.active) {
+        GpuHdTextureDiag sw_hd{};
+        gpu_hd_textures_get_diag(&sw_hd);
+        ImGui::SetNextWindowPos(ImVec2(14.0f, 14.0f), ImGuiCond_Always, ImVec2(0.0f, 0.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(12.0f, 7.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 14.0f);
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.05f, 0.09f, 0.16f, 0.88f));
+        if (ImGui::Begin("##TodSweeperHud", nullptr,
+                         ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
+                         ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoInputs |
+                         ImGuiWindowFlags_NoFocusOnAppearing)) {
+            if (g_font_small) ImGui::PushFont(g_font_small);
+            ImGui::TextColored(ImVec4(0.98f, 0.82f, 0.36f, 1.0f), "SWEEPING MAPS");
+            ImGui::SameLine(0.0f, 8.0f);
+            ImGui::TextColored(ImVec4(0.86f, 0.92f, 1.00f, 1.0f), "%d / %d (ID %u) | Dumped: %llu | F1 to Stop",
+                               sw_stat.current_idx, sw_stat.end_idx,
+                               static_cast<unsigned>(sw_stat.target_map_id),
+                               static_cast<unsigned long long>(sw_hd.dumped_textures));
+            if (g_font_small) ImGui::PopFont();
+        }
+        ImGui::End();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleVar(2);
+    }
+
     if (!open_now) {
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -1026,7 +1057,7 @@ void tod_draw(void* /*ctx*/, int w, int h) {
             ImGui::TextColored(ImVec4(0.95f, 0.97f, 1.00f, 1.0f), "Tales of Destiny");
             if (g_font_title) ImGui::PopFont();
             if (g_font_small) ImGui::PushFont(g_font_small);
-            ImGui::TextColored(ImVec4(0.95f, 0.82f, 0.48f, 1.0f), "REBORN  |  v0.2.3");
+            ImGui::TextColored(ImVec4(0.95f, 0.82f, 0.48f, 1.0f), "REBORN  |  v0.2.4");
             if (g_font_small) ImGui::PopFont();
             ImGui::Spacing();
             ImGui::Separator();
@@ -1206,6 +1237,108 @@ void tod_draw(void* /*ctx*/, int w, int h) {
                     g_pending_hd_reload.store(true);
                     g_status_msg = "Reloading HD textures...";
                     g_status_timer = 2.0;
+                }
+
+                DrawSubHeader("Offline HD Texture Sweeper & Debug Warp");
+                {
+                    static int ui_start_idx = 0;
+                    static int ui_end_idx = 1305;
+                    static int ui_frames_per_map = 35;
+                    static bool ui_include_world = false;
+                    static int ui_warp_map_id = 2;
+
+                    const int max_tbl = (sw_stat.total_maps > 0) ? (sw_stat.total_maps - 1) : 1305;
+                    if (ui_end_idx > max_tbl) ui_end_idx = max_tbl;
+                    if (ui_start_idx > ui_end_idx) ui_start_idx = ui_end_idx;
+
+                    if (g_font_small) ImGui::PushFont(g_font_small);
+                    ImGui::TextColored(sw_stat.active ? ImVec4(0.98f, 0.82f, 0.36f, 1.0f)
+                                                      : ImVec4(0.68f, 0.74f, 0.84f, 1.0f),
+                                       "Status: %s", sw_stat.status_text);
+                    ImGui::TextDisabled("Live Map ID: %u  |  Scene State: %u  |  Table Maps: %d  (Hold F9 Fast-Forward to sweep 5x faster!)",
+                                        static_cast<unsigned>(sw_stat.current_map_id),
+                                        static_cast<unsigned>(sw_stat.scene_state),
+                                        sw_stat.total_maps);
+                    if (g_font_small) ImGui::PopFont();
+
+                    ImGui::SetNextItemWidth(110.0f);
+                    ImGui::InputInt("Start Idx", &ui_start_idx, 10, 100);
+                    ui_start_idx = std::clamp(ui_start_idx, 0, max_tbl);
+                    ImGui::SameLine();
+                    ImGui::SetNextItemWidth(110.0f);
+                    ImGui::InputInt("End Idx", &ui_end_idx, 10, 100);
+                    ui_end_idx = std::clamp(ui_end_idx, ui_start_idx, max_tbl);
+                    ImGui::SameLine();
+                    ImGui::SetNextItemWidth(100.0f);
+                    ImGui::InputInt("Frames/Map", &ui_frames_per_map, 5, 15);
+                    ui_frames_per_map = std::clamp(ui_frames_per_map, 15, 180);
+
+                    ImGui::Checkbox("Include World Maps (>= 4096)", &ui_include_world);
+
+                    if (!sw_stat.active) {
+                        if (ImGui::Button("Start Map Sweep", ImVec2(150.0f, 30.0f))) {
+                            if (tod_sweeper_start_maps(ui_start_idx, ui_end_idx, ui_frames_per_map, ui_include_world ? 1 : 0)) {
+                                g_status_msg = "Map Texture Sweep started!";
+                                g_status_timer = 2.5;
+                                keep_open = false;
+                            } else {
+                                TodSweeperStatus err_st{};
+                                tod_sweeper_get_status(&err_st);
+                                g_status_msg = err_st.status_text;
+                                g_status_timer = 3.5;
+                            }
+                        }
+                        if (sw_stat.resume_idx > 0 && sw_stat.resume_idx <= max_tbl) {
+                            ImGui::SameLine();
+                            char res_label[64];
+                            std::snprintf(res_label, sizeof(res_label), "Resume (%d..%d)", sw_stat.resume_idx, max_tbl);
+                            if (ImGui::Button(res_label, ImVec2(165.0f, 30.0f))) {
+                                ui_start_idx = sw_stat.resume_idx;
+                                ui_end_idx = max_tbl;
+                                if (tod_sweeper_start_maps(ui_start_idx, ui_end_idx, ui_frames_per_map, ui_include_world ? 1 : 0)) {
+                                    g_status_msg = "Resumed Map Texture Sweep!";
+                                    g_status_timer = 2.5;
+                                    keep_open = false;
+                                }
+                            }
+                        }
+                    } else {
+                        if (ImGui::Button("Stop Map Sweep", ImVec2(150.0f, 30.0f))) {
+                            tod_sweeper_stop();
+                            g_status_msg = "Map Texture Sweep stopped.";
+                            g_status_timer = 2.5;
+                        }
+                    }
+
+                    ImGui::Spacing();
+                    ImGui::SetNextItemWidth(120.0f);
+                    ImGui::InputInt("Map ID", &ui_warp_map_id, 1, 10);
+                    ui_warp_map_id = std::clamp(ui_warp_map_id, 1, 4114);
+                    ImGui::SameLine();
+                    if (ImGui::Button("Warp Now", ImVec2(110.0f, 26.0f))) {
+                        if (tod_sweeper_warp_to_map_id(static_cast<uint16_t>(ui_warp_map_id))) {
+                            g_status_msg = "Warping to Map ID...";
+                            g_status_timer = 2.0;
+                            keep_open = false;
+                        } else {
+                            g_status_msg = "Load a save or start a New Game before warping.";
+                            g_status_timer = 3.0;
+                        }
+                    }
+
+                    bool dbg_on = sw_stat.native_debug_mode != 0;
+                    if (DrawToggleSwitch("Native Debug Mode (R1=Battle, R2=Map, X+R2=Event)", &dbg_on,
+                                         "Unlocks Namco developer hotkeys & Title Screen Debug Room (0x80171DA0)")) {
+                        tod_sweeper_set_native_debug(dbg_on ? 1 : 0);
+                        g_status_msg = dbg_on ? "Native Debug Mode enabled (R1=Battle, R2=Map)." : "Native Debug Mode disabled.";
+                        g_status_timer = 2.5;
+                    }
+
+                    bool wtw_on = sw_stat.walk_through_walls != 0;
+                    if (DrawToggleSwitch("Walk Through Walls (Hold Square)", &wtw_on,
+                                         "Allows walking freely through walls in any room (0x801B68BA)")) {
+                        tod_sweeper_set_walk_through_walls(wtw_on ? 1 : 0);
+                    }
                 }
 
                 if (restart_needed_copy) {
