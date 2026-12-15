@@ -19,13 +19,13 @@ from typing import Any
 PARTY_TOKEN_MAP: dict[int, str] = {
     0x01: "Stahn",
     0x02: "Rutee",
-    0x03: "Garr",
-    0x04: "Philia",
-    0x05: "Mary",
-    0x06: "Leon",
-    0x07: "Bruiser",
+    0x03: "Leon",
+    0x04: "Garr",
+    0x05: "Philia",
+    0x06: "Mary",
+    0x07: "Johnny",
     0x08: "Chelsea",
-    0x09: "Johnny",
+    0x09: "Bruiser",
     0x0A: "Lilith",
 }
 
@@ -63,6 +63,8 @@ def clean_for_tts(text: str) -> str:
         s = s[1:-1].strip()
     # Collapse repeated spaces around punctuation
     s = re.sub(r"\s+([,.!?])", r"\1", s)
+    # Consistent pronunciation of Dymlos ("Dimloss") for TTS without changing hash text
+    s = re.sub(r"\bDymlos\b", "Dimloss", s)
     return s
 
 
@@ -228,9 +230,9 @@ def _decode_tod_bytes(raw: bytes) -> str:
             out.append("\n")
         elif 0x20 <= b <= 0x7E:
             out.append(chr(b))
-        elif b in (0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0B):
+        elif b in (0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0B):
             # Inline formatting/pause/color control codes — skip 1-2 bytes safely
-            if b in (0x04, 0x05) and i + 1 < n:
+            if b in (0x03, 0x04, 0x05) and i + 1 < n:
                 i += 2
                 continue
         i += 1

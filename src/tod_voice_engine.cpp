@@ -131,13 +131,13 @@ const char* party_token_name(uint8_t id) {
     switch (id) {
     case 0x01: return "Stahn";
     case 0x02: return "Rutee";
-    case 0x03: return "Garr";
-    case 0x04: return "Philia";
-    case 0x05: return "Mary";
-    case 0x06: return "Leon";
-    case 0x07: return "Bruiser";
+    case 0x03: return "Leon";
+    case 0x04: return "Garr";
+    case 0x05: return "Philia";
+    case 0x06: return "Mary";
+    case 0x07: return "Johnny";
     case 0x08: return "Chelsea";
-    case 0x09: return "Johnny";
+    case 0x09: return "Bruiser";
     case 0x0A: return "Lilith";
     default:   return nullptr;
     }
@@ -161,8 +161,8 @@ bool try_extract_guest_dialogue(const uint8_t* ram, uint32_t ram_mask, uint32_t 
         off = (off + 1u) & ram_mask;
     }
     const uint8_t b0 = ram[off];
-    /* Ultra-fast reject: must start with 0x01 (party token), '"', or ASCII letter */
-    if (!(b0 == 0x01 || b0 == '"' || (b0 >= 'A' && b0 <= 'Z') || (b0 >= 'a' && b0 <= 'z'))) {
+    /* Ultra-fast reject: must start with 0x01 (party token), '"', '?' ("????"), or ASCII letter */
+    if (!(b0 == 0x01 || b0 == '"' || b0 == '?' || (b0 >= 'A' && b0 <= 'Z') || (b0 >= 'a' && b0 <= 'z'))) {
         return false;
     }
 
@@ -780,8 +780,8 @@ void tod_voice_poll_live(void) {
         if (changed_text_count < 32 && (last_text_word == 0xFFFFFFFFu || wi > last_text_word + 16u)) {
             const uint8_t b0 = static_cast<uint8_t>(cw & 0xFFu);
             const uint8_t b1 = static_cast<uint8_t>((cw >> 8) & 0xFFu);
-            if ((b0 == 0x01 || b0 == '"' || (b0 >= 'A' && b0 <= 'Z') || (b0 >= 'a' && b0 <= 'z')) &&
-                (b1 == 0x0A || (b1 >= 0x20 && b1 <= 0x7E) || b1 <= 0x0A)) {
+            if ((b0 == 0x01 || b0 == 0x0C || b0 == '"' || b0 == '?' || (b0 >= 'A' && b0 <= 'Z') || (b0 >= 'a' && b0 <= 'z')) &&
+                (b1 == 0x0A || (b1 >= 0x20 && b1 <= 0x7E) || b1 <= 0x0C)) {
                 changed_text_addrs[changed_text_count++] = 0x80000000u + wi * 4u;
                 last_text_word = wi;
             }
