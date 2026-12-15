@@ -10,6 +10,7 @@ $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Src  = Join-Path $Root "installer\TalesOfDestinyRebornSetup.cs"
 $Cover = Join-Path $Root "assets\boxart.png"
 if (-not (Test-Path $Cover)) { $Cover = Join-Path $Root "launcher_assets\img\boxart.png" }
+$Icon  = Join-Path $Root "assets\tod_reborn.ico"
 $OpenBios = Join-Path $Root "build-release\bios\openbios.bin"
 $OpenBiosLic = Join-Path $Root "build-release\bios\OpenBIOS.LICENSE"
 $DistDir = Join-Path $Root "dist"
@@ -43,6 +44,7 @@ $args = @(
     $Src
 )
 if (Test-Path $OpenBiosLic) { $args += "/resource:$OpenBiosLic,OpenBIOS.LICENSE" }
+if (Test-Path $Icon) { $args += "/win32icon:$Icon"; $args += "/resource:$Icon,tod_reborn.ico" }
 
 Write-Host "Compiling standalone Web Installer..." -ForegroundColor Cyan
 & $Csc @args

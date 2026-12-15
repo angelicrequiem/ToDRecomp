@@ -669,8 +669,10 @@ namespace TalesOfDestinyRebornSetup
 
                 if (_cancelRequested) throw new OperationCanceledException();
 
-                // Ensure Launcher has cover art, OpenBIOS fallback, and standalone BuildDir detection
+                // Ensure Launcher has cover art, app icon, OpenBIOS fallback, and standalone BuildDir detection
                 SaveEmbeddedResource("cover.png", Path.Combine(installDir, "assets", "boxart.png"));
+                string iconPath = Path.Combine(installDir, "assets", "tod_reborn.ico");
+                SaveEmbeddedResource("tod_reborn.ico", iconPath);
                 SaveEmbeddedResource("openbios.bin", Path.Combine(installDir, "bios", "openbios.bin"));
                 SaveEmbeddedResource("OpenBIOS.LICENSE", Path.Combine(installDir, "bios", "OpenBIOS.LICENSE"));
                 PatchInstalledLauncher(installDir);
@@ -758,18 +760,19 @@ namespace TalesOfDestinyRebornSetup
                 string batPath = Path.Combine(installDir, "Launch_Tales_of_Destiny_Reborn.bat");
                 string exePath = Path.Combine(installDir, "Tales_of_Destiny_Reborn.exe");
                 string target = File.Exists(batPath) ? batPath : exePath;
+                string shortcutIcon = File.Exists(iconPath) ? iconPath : exePath;
                 _installedBatPath = target;
 
                 if (createDesktop)
                 {
                     string deskLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Tales of Destiny Reborn.lnk");
-                    CreateShortcut(deskLnk, target, installDir, exePath);
+                    CreateShortcut(deskLnk, target, installDir, shortcutIcon);
                 }
                 if (createStartMenu)
                 {
                     string smDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs", "Tales of Destiny Reborn");
                     Directory.CreateDirectory(smDir);
-                    CreateShortcut(Path.Combine(smDir, "Tales of Destiny Reborn.lnk"), target, installDir, exePath);
+                    CreateShortcut(Path.Combine(smDir, "Tales of Destiny Reborn.lnk"), target, installDir, shortcutIcon);
                     CreateShortcut(Path.Combine(smDir, "Uninstall Tales of Destiny Reborn.lnk"), uninstBat, installDir, "shell32.dll,31");
                 }
 
@@ -927,7 +930,8 @@ namespace TalesOfDestinyRebornSetup
                         key.SetValue("DisplayVersion", tag.TrimStart('v'));
                         key.SetValue("Publisher", "Tales of Destiny Reborn Project");
                         key.SetValue("InstallLocation", installDir);
-                        key.SetValue("DisplayIcon", Path.Combine(installDir, "Tales_of_Destiny_Reborn.exe"));
+                        string regIcon = Path.Combine(installDir, "assets", "tod_reborn.ico");
+                        key.SetValue("DisplayIcon", File.Exists(regIcon) ? regIcon : Path.Combine(installDir, "Tales_of_Destiny_Reborn.exe"));
                         key.SetValue("UninstallString", "\"" + uninstBat + "\"");
                         key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                         key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
